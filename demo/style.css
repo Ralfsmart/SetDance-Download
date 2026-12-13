@@ -1,0 +1,184 @@
+:root {
+  --bg: #f4f6f8; --card: #ffffff; --text: #17202a; --muted: #5d6d7e; --line: #d6dde4;
+  --accent: #1f5f99; --on-accent: #ffffff;
+  --sprich: #a8520a; --on-sprich: #ffffff;
+  --good: #1e7b45; --good-bg: #e3f4ea; --bad: #b03a2e; --bad-bg: #fbe9e7;
+}
+/* Darstellung: Automatisch folgt dem Handy, „hell“ und „dunkel“ (Einstellungen) erzwingen eine Seite. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-design="hell"]) {
+    --bg: #10151a; --card: #1b232c; --text: #e8edf2; --muted: #9aa9b8; --line: #34404d;
+    --accent: #6fb1ee; --on-accent: #0b1620;
+    --sprich: #f0a45c; --on-sprich: #1d1206;
+    --good: #6fd39a; --good-bg: #153626; --bad: #ff9d90; --bad-bg: #44201c;
+  }
+}
+:root[data-design="dunkel"] {
+  --bg: #10151a; --card: #1b232c; --text: #e8edf2; --muted: #9aa9b8; --line: #34404d;
+  --accent: #6fb1ee; --on-accent: #0b1620;
+  --sprich: #f0a45c; --on-sprich: #1d1206;
+  --good: #6fd39a; --good-bg: #153626; --bad: #ff9d90; --bad-bg: #44201c;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.45 system-ui, sans-serif; }
+header {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: var(--card); border-bottom: 1px solid var(--line);
+}
+h1 { flex: 1; margin: 0; font-size: 1.1rem; }
+h2 { font-size: 1rem; margin: 24px 0 8px; }
+#back { border: 0; background: none; color: var(--accent); font-size: 2rem; line-height: 1; padding: 0 12px 4px 0; }
+#status { color: var(--muted); font-variant-numeric: tabular-nums; }
+main { max-width: 640px; margin: 0 auto; padding: 16px 16px 48px; overflow-wrap: anywhere; }
+button, select, input, textarea { font: inherit; color: inherit; }
+.btn {
+  display: block; width: 100%; margin: 8px 0; padding: 13px 16px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--card); cursor: pointer; text-align: center;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.btn.danger { color: var(--bad); }
+/* Sprechen: eigene Farbe. Hören: runder Knopf am Text. */
+.btn.sprich { border: 2px solid var(--sprich); color: var(--sprich); font-weight: 600; }
+.btn.sprich.voll { background: var(--sprich); color: var(--on-sprich); }
+.wortzeile { display: flex; align-items: center; gap: 10px; }
+.wortzeile > :first-child { flex: 1; min-width: 0; }
+.hoer { flex: none; width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--accent); background: var(--card); font-size: 1.4rem; cursor: pointer; }
+.sammlung { display: flex; gap: 8px; align-items: stretch; margin: 8px 0; }
+.sammlung > .box { flex: 1; min-width: 0; margin: 0; }
+.mehr { flex: none; width: 48px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--accent); font-size: 1.5rem; cursor: pointer; }
+.hoer { position: relative; padding: 0; }
+.hoer.mikro { border-color: var(--sprich); }
+.hoer.mikro.voll { background: var(--sprich); color: var(--on-sprich); }
+.nurlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#aktion { flex: none; position: relative; width: 44px; height: 44px; margin: -8px -6px -8px 0; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--text); font-size: 1.4rem; cursor: pointer; }
+.box.weiter { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.box.weiter .muted { color: var(--on-accent); }
+details.einst { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin: 8px 0; padding: 0 12px; }
+details.einst > summary { color: var(--text); font-weight: 700; font-size: 1.1rem; padding: 18px 2px; }
+details.einst > .muted { margin: 0 2px 12px; }
+.btn:disabled { opacity: .5; cursor: default; }
+.row { display: flex; gap: 8px; }
+.row .btn { flex: 1; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin: 8px 0; }
+button.box { display: block; width: 100%; text-align: left; cursor: pointer; }
+.muted { color: var(--muted); font-size: .9rem; }
+.bar { height: 6px; border-radius: 3px; background: var(--line); margin-top: 8px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--good); }
+.question { font-size: 1.1rem; font-weight: 600; white-space: pre-line; }
+.answer { display: flex; gap: 10px; text-align: left; }
+.answer b { flex: none; }
+.answer.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.answer.right { background: var(--good-bg); border-color: var(--good); }
+.answer.wrong { background: var(--bad-bg); border-color: var(--bad); }
+.verdict { font-weight: 700; }
+.verdict.good { color: var(--good); }
+.verdict.bad { color: var(--bad); }
+.text { white-space: pre-line; }
+label { display: block; margin: 10px 0; }
+select, input[type=search], input[type=text], textarea {
+  display: block; width: 100%; margin-top: 4px; padding: 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--card);
+}
+textarea { min-height: 70px; resize: vertical; }
+label.check { display: flex; gap: 10px; align-items: center; }
+#dialog { position: fixed; inset: 0; z-index: 3; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+#dialog > div { background: var(--card); border-radius: 14px; padding: 18px; width: 100%; max-width: 460px; max-height: 85vh; overflow: auto; overflow-wrap: anywhere; }
+
+body.mit-player main { padding-bottom: 300px; }
+#player {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; background: var(--card); border-top: 1px solid var(--line);
+  padding: 4px 12px calc(6px + env(safe-area-inset-bottom));
+}
+#player > * { max-width: 616px; margin-left: auto; margin-right: auto; }
+.tasten { display: flex; gap: 8px; }
+.tasten .btn { flex: 1; min-width: 0; margin: 4px 0; padding: 8px 1px; min-height: 64px; }
+.tasten .btn.gross { flex: 2; font-size: 2rem; }
+.tasten .btn#wiederholen.an { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.zeichen svg { width: 1.2em; height: 1.2em; fill: currentColor; vertical-align: middle; }
+.tasten.zusatz { align-items: center; }
+.tasten.zusatz label { flex: 1.4; margin: 0; white-space: nowrap; }
+.tasten.zusatz .btn { min-height: 48px; padding: 4px; }
+.tasten.zusatz .btn:disabled { opacity: .35; }
+.tasten.zusatz #uebersetzen { flex: 1.45; padding: 4px 0; }
+.tasten.zusatz #uebersetzen small { font-size: .72rem; }
+.zeichen { display: block; font-size: 1.4rem; line-height: 1.2; }
+#player select { display: inline-block; width: auto; margin: 0; padding: 6px 10px; }
+#player label { margin-top: 2px; margin-bottom: 0; justify-content: center; }
+.absatz { cursor: pointer; border-radius: 8px; padding: 6px 8px; margin: 4px 0; scroll-margin-bottom: 300px; }
+.absatz.kopf { font-weight: 700; margin-top: 16px; }
+/* Nummerierte Punkte mit hängendem Einzug, Aufzählungspunkte darunter eingerückt. */
+.absatz.nummer { padding-left: 2.1em; text-indent: -1.6em; }
+.absatz.punkt { padding-left: 3.1em; position: relative; }
+.absatz.punkt::before { content: '•'; position: absolute; left: 2.1em; }
+.absatz.aktiv { background: var(--card); box-shadow: 0 0 0 2px var(--accent); }
+.absatz.gewaehlt:not(.aktiv) { outline: 2px dashed var(--accent); }
+/* Gerade gesprochenes Wort. Ohne Innenabstand, damit der Zeilenumbruch beim Weiterwandern nicht springt. */
+.wort { background: var(--accent); color: var(--on-accent); border-radius: 3px; }
+
+textarea.lang { min-height: 320px; }
+.bildrahmen { margin: 8px 0; overflow-x: auto; cursor: zoom-in; scroll-margin-bottom: 300px; }
+.bild { display: block; max-width: 100%; margin: 0 auto; border-radius: 8px; background: #fff; }
+.bildrahmen.gross { cursor: zoom-out; }
+.bildrahmen.gross .bild { max-width: none; width: 250%; margin: 0; }
+button.box:disabled { cursor: default; }
+button.menue { padding: 20px 16px; }
+button.menue strong { display: block; font-size: 1.2rem; }
+.zeile { display: block; width: 100%; border: 0; background: none; padding: 4px 0; text-align: left; cursor: pointer; }
+.zeile.abschnitt { padding: 11px 0 11px 14px; border-top: 1px solid var(--line); }
+summary { color: var(--accent); padding: 8px 0 4px; cursor: pointer; }
+
+/* Aussprache prüfen */
+.sprech { margin: 6px 0 10px; }
+.sprech .live { min-height: 1.4em; }
+.sprech .woerter { font-size: 1.1rem; line-height: 1.8; }
+.sprech .woerter span { padding: 1px 6px; border-radius: 6px; margin-right: 4px; display: inline-block; }
+.w-ok { background: var(--good-bg); color: var(--good); }
+.w-fast { background: #fff3cd; color: #7a5b00; }
+.w-fehlt { background: var(--bad-bg); color: var(--bad); text-decoration: underline wavy; }
+@media (prefers-color-scheme: dark) { :root:not([data-design="hell"]) .w-fast { background: #4a3d12; color: #f0d27a; } }
+:root[data-design="dunkel"] .w-fast { background: #4a3d12; color: #f0d27a; }
+.schieben { display: flex; gap: 8px; align-items: center; }
+.schieben > :first-child { flex: 1; min-width: 0; }
+.schieben .btn { flex: none; width: 52px; margin: 3px 0; padding: 8px 0; }
+details.gruppe > summary { font-weight: 700; font-size: 1.1rem; padding: 12px 0; cursor: pointer; }
+
+/* Logo nur auf der Startseite, sonst steht dort der Zurück-Knopf */
+#logo { width: 32px; height: 32px; border-radius: 22%; }
+#back:not([hidden]) ~ #logo { display: none; }
+
+/* Tanzen */
+.tanz-kasten { position: sticky; top: 0; z-index: 2; text-align: center; }
+.tanz-jetzt { font-size: 1.1rem; font-weight: bold; margin: 8px 0; max-height: 22vh; overflow-y: auto; }
+.tanz-jetzt.bald { color: #d9730d; }
+.tanz-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
+.tanz-knoepfe .btn { flex: 1 1 40%; }
+.tanz-kopf { font-weight: bold; margin: 12px 0 4px; }
+.tanz-schritt { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-left: 5px solid transparent; padding: 8px; }
+/* Gliederung wie in der Beschreibung: nummerierte Punkte mit hängendem Einzug, Unterpunkte mit Aufzählungszeichen */
+.tanz-schritt { padding-left: 1.8em; text-indent: -1.3em; }
+.tanz-schritt.unter { padding-left: 3.2em; text-indent: -1em; }
+.tanz-schritt.unter::before { content: '•'; display: inline-block; width: 1em; text-indent: 0; }
+.tanz-zusatz { padding: 4px 8px 4px calc(3.2em + 5px); font-style: italic; }
+.tanz-schritt.aktiv { background: #ffe08a; color: #111; border-left-color: #d6331c; font-weight: bold; }
+.tanz-schritt.aktiv .muted { color: #333; }
+.tanz-bilder { display: flex; gap: 6px; height: 32vh; margin: 6px 0; }
+.tanz-bild { flex: 1 1 0; min-width: 0; height: 100%; object-fit: contain; }
+.tanz-haltungen { display: flex; flex-direction: column; gap: 6px; width: 24%; }
+.tanz-haltungen:empty { display: none; }
+.tanz-haltungen img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; }
+.mit-bild .tanz-jetzt { font-size: 1rem; max-height: 10vh; }
+
+/* Dunkles Design: heller Grund hinter den Bildern, sonst sind dunkelgrüne Figuren und Namen nicht zu sehen. */
+:root[data-design="dunkel"] .tanz-bilder { background: #e8ece9; border-radius: 8px; }
+@media (prefers-color-scheme: dark) { :root:not([data-design="hell"]) .tanz-bilder { background: #e8ece9; border-radius: 8px; } }
+.mit-bild .tanz-bilder { height: 30vh; }
+.mit-bild .muted { font-size: 0.85rem; }
+.mit-bild .tanz-jetzt + .muted { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tanz-wechsel { position: relative; flex: 1 1 0; min-width: 0; }
+.tanz-wechsel .tanz-bild { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .7s ease-in-out; }
+.tanz-wechsel .tanz-bild.da { opacity: 1; }
+.tanz-haltungen img { animation: tanz-ein .7s ease-in-out; }
+@keyframes tanz-ein { from { opacity: 0; } to { opacity: 1; } }
+.mit-bild .tanz-bilder { height: min(40vh, 68vw); }
+.tanz-kasten strong.bald { color: #d9730d; }

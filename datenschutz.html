@@ -1,13 +1,17 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Datenschutz – Set Dance</title>
+<title>Privacy – Set Dance</title>
 <link rel="icon" type="image/jpeg" href="logo.jpg">
 <meta name="robots" content="noindex">
 <style>
 :root{--bg:#f4efe4;--card:#fffaf0;--text:#262b38;--muted:#5d6477;--head:#4b5266;--accent:#2a6fc9;--accent2:#1f5aa8;--line:#d9d0bc}
 @media (prefers-color-scheme:dark){:root{--bg:#262a36;--card:#323848;--text:#ece6d6;--muted:#aeb4c4;--head:#1f232d;--accent:#6fb0f5;--accent2:#4a97ee;--line:#4b5266}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
+html[lang=en] [data-l=de],html[lang=de] [data-l=en]{display:none!important}
+.sprachwahl{display:flex;justify-content:flex-end;gap:6px}
+.sprachwahl button{font:inherit;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 14px;cursor:pointer}
+.sprachwahl button[aria-pressed=true]{background:#fff;color:#262b38}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;background:var(--bg);color:var(--text)}
 header{background:var(--head);color:#fff;text-align:center;padding:28px 16px 24px}header a{color:#fff}
 header img{width:112px;height:112px;border-radius:24px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
@@ -24,13 +28,37 @@ ul.pk{list-style:none;padding:0;margin:0}ul.pk li{padding:8px 0;border-bottom:1p
 footer{text-align:center;color:var(--muted);padding:20px 16px 32px;font-size:.95rem}
 @media (max-width:760px){.hero{grid-template-columns:1fr}}
 </style></head><body>
-<header><a href="./">&#8249; Zurück zur Download-Seite</a></header>
+<header>
+<div class="sprachwahl" role="group" aria-label="Language"><button type="button" data-set="en">EN</button><button type="button" data-set="de">DE</button></div>
+<a href="./">&#8249; <span data-l="en">Back to the download page</span><span data-l="de">Zurück zur Download-Seite</span></a></header>
 <main class="schmal">
+<div data-l="en">
+<h1>Privacy</h1>
+<p>In short: neither this site nor the app stores any personal data for me.</p>
+<h2>This website</h2>
+<p>The site sets no cookies, has no counters or ads and loads no scripts or fonts from other providers. Your browser remembers the chosen language and the tempo of the demo in its local storage.</p>
+<p>It is hosted on GitHub Pages (GitHub, Inc., a Microsoft company). When you open the site or download files, the host processes technical data such as your IP address in its server logs. I have no influence on this and cannot see the data. See GitHub’s privacy statement.</p>
+<h2>The demo</h2>
+<p>The demo runs in your browser. If you allow the microphone, the sound is only used on your device to find the tempo; it is not recorded and not sent.</p>
+<h2>Downloads</h2>
+<p>The app and the dance packages are stored on GitHub. GitHub counts app downloads anonymously; I only see the total.</p>
+<h2>Email</h2>
+<p>If you write to me, your message and address are kept to answer you and deleted when no longer needed.</p>
+<h2>The app</h2>
+<p>The app has no internet permission. Packages and settings stay on your phone. There is no account and no advertising.</p>
+<p>The microphone is only used if you allow it. When “listening”, the app finds the tempo on the phone; nothing is recorded or sent.</p>
+<p>Pronunciation practice uses your phone’s speech recognition service, usually Google’s. The provider’s rules apply to how it processes audio. If you pass a text to another app (for example an AI), that app’s privacy policy applies.</p>
+<h2>Contact</h2>
+<p>See the <a href="impressum.html">legal notice</a>.</p>
+</div>
+<div data-l="de">
 <h1>Datenschutz</h1>
 <p>Kurz gesagt: Auf dieser Seite und in der App werden von mir keine personenbezogenen Daten gespeichert.</p>
 <h2>Diese Webseite</h2>
 <p>Die Seite setzt keine Cookies, hat keine Zähler, keine Werbung und lädt keine Skripte oder Schriften von anderen Anbietern.</p>
 <p>Gehostet wird sie bei GitHub Pages (GitHub, Inc., ein Unternehmen von Microsoft). Beim Aufruf der Seite und beim Download von Dateien verarbeitet der Hosting-Anbieter technisch bedingt Daten wie die IP-Adresse in seinen Server-Protokollen. Darauf habe ich keinen Einfluss und sehe diese Daten nicht. Näheres steht in den Datenschutzhinweisen von GitHub.</p>
+<h2>Die Demo</h2>
+<p>Die Demo läuft in deinem Browser. Erlaubst du das Mikrofon, wird der Ton nur auf deinem Gerät für das Tempo ausgewertet, nicht aufgenommen und nicht gesendet. Gemerkt werden nur Sprache und Tempo, im Speicher deines Browsers.</p>
 <h2>Downloads</h2>
 <p>Die App und die Tanz-Pakete liegen bei GitHub. GitHub zählt die Downloads der App anonym. Ich sehe nur die Gesamtzahl, nicht, wer sie geladen hat.</p>
 <h2>E-Mail</h2>
@@ -41,6 +69,8 @@ footer{text-align:center;color:var(--muted);padding:20px 16px 32px;font-size:.95
 <p>Zum Nachsprechen (Aussprache üben) nutzt die App den Spracherkennungsdienst deines Handys, meist den von Google. Wie dieser Aufnahmen verarbeitet, regelt der Anbieter. Gibst du einen Text an eine andere App weiter (zum Beispiel an eine KI), gelten deren Datenschutzhinweise.</p>
 <h2>Kontakt</h2>
 <p>Siehe <a href="impressum.html">Impressum</a>.</p>
+</div>
 </main>
-<footer>Von Ralf Schultheiß &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></footer>
+<footer><span data-l="en">By</span><span data-l="de">Von</span> Ralf Schultheiß &middot; <a href="impressum.html"><span data-l="en">Legal notice</span><span data-l="de">Impressum</span></a> &middot; <a href="datenschutz.html"><span data-l="en">Privacy</span><span data-l="de">Datenschutz</span></a></footer>
+<script src="sprache.js"></script>
 </body></html>

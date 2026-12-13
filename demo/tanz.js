@@ -1,0 +1,82 @@
+// Tanzschritte mit Takten aus den Kapiteln eines Pakets ableiten. Reine Logik, läuft auch in Node (Tests).
+// Ein Absatz, der auf „8 bars“ bzw. „8 Takte“ endet, ist ein Schritt. Absätze ohne Takte
+// („3. Top couples:“) gelten als Überschrift für die folgenden Schritte.
+(function (global) {
+  'use strict';
+  const TAKTE = /(\d+)\s*(?:bars?|takte?)\b[\s.)\]]*$/i;
+  const RHYTHMUS = /\(([^)]*(?:reel|jig|polka|slide|hornpipe)[^)]*)\)/i;
+
+  // „5. Side couples now dance 3. 40 bars“: die Side-Paare wiederholen ab Abschnitt 3.
+  const WIEDERHOLT = /\bside\b.*?\b(?:dance|repeat|lead)\s+(\d+)\b/i;
+  const ENDZAHL = /[\s.]*\d+\s*(?:bars?|takte?)[\s.)\]]*$/i;
+
+  // Die Schritte ab Abschnitt „nummer“, die zusammen genau „takte“ Takte lang sind – sonst null.
+  function wiederholung(schritte, nummer, takte) {
+    const von = schritte.findIndex(s => s.abschnitt === nummer);
+    let summe = 0;
+    for (let i = von; von >= 0 && i < schritte.length && summe < takte; i++) {
+      summe += schritte[i].takte;
+      if (summe === takte) return schritte.slice(von, i + 1);
+    }
+    return null;
+  }
+
+  const takteAm = text => { const m = TAKTE.exec(text || ''); return m ? Number(m[1]) : 0; };
+
+  // vorspiel: Takte Einleitung vor dem ersten Schritt (0 = keins). Ohne Angabe: der Unterschied
+  // zwischen der Taktzahl in der Überschrift und der Summe der Schritte (höchstens 16).
+  function figur(kapitel, vorspiel) {
+    if (vorspiel === undefined) {
+      const ohne = figur(kapitel, 0), rest = ohne.soll - ohne.summe;
+      return ohne.schritte.length && rest > 0 && rest <= 16 ? figur(kapitel, rest) : ohne;
+    }
+    const schritte = [];
+    let kopf = null, ab = 1, vor = []; // vor: Zeilen ohne Takte, die zum nächsten Schritt gehören
+    let offen = null; // Überschrift, unter der noch kein Schritt stand
+    let abschnitt = 0; // Nummer des laufenden Hauptpunkts
+    const nimm = (t, u, takte, kopfT, l) => { schritte.push({ t, u: u || '', takte, ab, abschnitt, kopf: kopfT, l: l ? 1 : 0, vor, nach: [] }); vor = []; ab += takte; };
+    if (vorspiel > 0) nimm('Vorspiel', '', vorspiel, null);
+    for (const a of kapitel.absaetze) {
+      if (a.h) continue;
+      const takte = takteAm(a.t);
+      const punkt = !a.l && /^(\d+)[.\s]/.exec(a.t);
+      if (punkt) abschnitt = Number(punkt[1]);
+      if (!takte) {
+        // Unterpunkte ohne Takte sind Erläuterungen, Hauptpunkte sind Überschriften.
+        if (a.l) vor.push({ t: a.t, u: a.u || '' });
+        else { if (offen) vor.push(offen); kopf = offen = { t: a.t, u: a.u || '' }; }
+        continue;
+      }
+      if (!a.l && /^\d+\./.test(a.t)) kopf = null; // neuer nummerierter Hauptpunkt
+      const w = WIEDERHOLT.exec(a.t);
+      const noch = w && wiederholung(schritte, Number(w[1]), takte);
+      if (noch) {
+        // Die Teilfiguren erscheinen noch einmal einzeln, unter der Zeile der Side-Paare.
+        const seiten = { t: a.t.replace(ENDZAHL, '.'), u: (a.u || '').replace(ENDZAHL, '.') };
+        if (offen) vor.push(offen);
+        for (const s of noch) nimm(s.t, s.u, s.takte, seiten, s.l);
+        kopf = null;
+      } else nimm(a.t, a.u, takte, kopf, a.l);
+      offen = null;
+    }
+    if (offen) vor.push(offen);
+    if (vor.length && schritte.length) schritte[schritte.length - 1].nach = vor;
+    const titel = kapitel.titel || '';
+    const soll = takteAm(titel);
+    const r = RHYTHMUS.exec(titel);
+    const summe = ab - 1 - (vorspiel > 0 ? vorspiel : 0);
+    return { titel, schritte, gesamt: ab - 1, summe, soll, rhythmus: r ? r[1].replace(/s$/i, '') : 'Reel' };
+  }
+
+  // Index des Schritts, der im Takt „takt“ (ab 1) dran ist
+  function schrittIn(fig, takt) {
+    let i = 0;
+    while (i + 1 < fig.schritte.length && fig.schritte[i + 1].ab <= takt) i++;
+    return i;
+  }
+
+  const hatSchritte = kapitel => figur(kapitel, 0).schritte.length > 0;
+
+  const api = { figur, schrittIn, hatSchritte, takteAm };
+  if (typeof module !== 'undefined') module.exports = api; else global.Tanz = api;
+})(this);

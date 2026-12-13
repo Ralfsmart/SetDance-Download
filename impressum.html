@@ -1,13 +1,17 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Impressum – Set Dance</title>
+<title>Legal notice – Set Dance</title>
 <link rel="icon" type="image/jpeg" href="logo.jpg">
 <meta name="robots" content="noindex">
 <style>
 :root{--bg:#f4efe4;--card:#fffaf0;--text:#262b38;--muted:#5d6477;--head:#4b5266;--accent:#2a6fc9;--accent2:#1f5aa8;--line:#d9d0bc}
 @media (prefers-color-scheme:dark){:root{--bg:#262a36;--card:#323848;--text:#ece6d6;--muted:#aeb4c4;--head:#1f232d;--accent:#6fb0f5;--accent2:#4a97ee;--line:#4b5266}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
+html[lang=en] [data-l=de],html[lang=de] [data-l=en]{display:none!important}
+.sprachwahl{display:flex;justify-content:flex-end;gap:6px}
+.sprachwahl button{font:inherit;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 14px;cursor:pointer}
+.sprachwahl button[aria-pressed=true]{background:#fff;color:#262b38}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;background:var(--bg);color:var(--text)}
 header{background:var(--head);color:#fff;text-align:center;padding:28px 16px 24px}header a{color:#fff}
 header img{width:112px;height:112px;border-radius:24px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
@@ -24,20 +28,31 @@ ul.pk{list-style:none;padding:0;margin:0}ul.pk li{padding:8px 0;border-bottom:1p
 footer{text-align:center;color:var(--muted);padding:20px 16px 32px;font-size:.95rem}
 @media (max-width:760px){.hero{grid-template-columns:1fr}}
 </style></head><body>
-<header><a href="./">&#8249; Zurück zur Download-Seite</a></header>
+<header>
+<div class="sprachwahl" role="group" aria-label="Language"><button type="button" data-set="en">EN</button><button type="button" data-set="de">DE</button></div>
+<a href="./">&#8249; <span data-l="en">Back to the download page</span><span data-l="de">Zurück zur Download-Seite</span></a></header>
 <main class="schmal">
+<div data-l="en">
+<h1>Legal notice</h1>
+<h2>Responsible for this site</h2>
+<p>Ralf Schultheiß<br>Radolfzell, Germany</p>
+<h2>Contact</h2>
+<p>Email: <span class="mail">ralf.schultheiss [plus] setdance [at] gmail.com</span> <small>(replace “[plus]” with + and “[at]” with @, no spaces)</small></p>
+<h2>Liability</h2>
+<p>The app “Set Dance”, the dance packages and the contents of this site are provided without warranty, free of charge and for private use. You use them at your own risk. As far as the law allows, no liability is accepted for damage arising from their use, including downloading and installing the app.</p>
+<p>The operators of linked sites (for example GitHub and setdanceteacher.ie) are responsible for their contents.</p>
+</div>
+<div data-l="de">
 <h1>Impressum</h1>
 <h2>Verantwortlich für diese Seite</h2>
 <p>Ralf Schultheiß<br>Radolfzell</p>
 <h2>Kontakt</h2>
-<p>E-Mail: <span id="mail">ralf.schultheiss [plus] setdance [at] gmail.com (Bitte „[plus]“ durch + und „[at]“ durch @ ersetzen, ohne Leerzeichen.)</span></p>
+<p>E-Mail: <span class="mail">ralf.schultheiss [plus] setdance [at] gmail.com (Bitte „[plus]“ durch + und „[at]“ durch @ ersetzen, ohne Leerzeichen.)</span></p>
 <h2>Haftung</h2>
 <p>Die App „Set Dance“, die Tanz-Pakete und die Inhalte dieser Seite werden ohne Gewähr bereitgestellt, kostenlos und zur privaten Nutzung. Die Nutzung erfolgt auf eigene Verantwortung. Soweit gesetzlich zulässig, wird keine Haftung für Schäden übernommen, die aus der Nutzung entstehen. Das gilt auch für den Download und die Installation der App.</p>
 <p>Für die Inhalte verlinkter Seiten (zum Beispiel GitHub und setdanceteacher.ie) sind deren Betreiber verantwortlich.</p>
-<script>
-(function(){var a=['ralf.schultheiss','+','setdance','@','gmail.com'].join('');
-var e=document.getElementById('mail');if(e){var l=document.createElement('a');l.href='mailto:'+a;l.textContent=a;e.replaceChildren(l);}})();
-</script>
+</div>
 </main>
-<footer>Von Ralf Schultheiß &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></footer>
+<footer><span data-l="en">By</span><span data-l="de">Von</span> Ralf Schultheiß &middot; <a href="impressum.html"><span data-l="en">Legal notice</span><span data-l="de">Impressum</span></a> &middot; <a href="datenschutz.html"><span data-l="en">Privacy</span><span data-l="de">Datenschutz</span></a></footer>
+<script src="sprache.js"></script>
 </body></html>

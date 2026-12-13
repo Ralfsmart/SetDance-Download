@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Set Dance – Irish Set Dancing im Takt</title>
+<title>Set Dance – follow Irish set dancing in time</title>
 <link rel="icon" type="image/jpeg" href="logo.jpg">
-<meta name="description" content="Android-App für Irish Set Dancing: markiert im Takt der Musik den Erklärschritt und zeigt Zeichnungen dazu.">
+<meta name="description" content="Android app for Irish set dancing: highlights the current step in time with the music and shows drawings.">
 <meta property="og:title" content="Set Dance">
-<meta property="og:description" content="Android-App für Irish Set Dancing: markiert im Takt der Musik den Erklärschritt und zeigt Zeichnungen dazu.">
+<meta property="og:description" content="Android app for Irish set dancing: highlights the current step in time with the music and shows drawings.">
 <meta property="og:image" content="https://ralfsmart.github.io/SetDance-Download/logo.jpg">
 <style>
 :root{--bg:#f4efe4;--card:#fffaf0;--text:#262b38;--muted:#5d6477;--head:#4b5266;--accent:#2a6fc9;--accent2:#1f5aa8;--line:#d9d0bc}
@@ -26,15 +26,37 @@ a.btn:hover,a.btn:focus{background:#1f5aa8}
 ul.pk{list-style:none;padding:0;margin:0}ul.pk li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
 footer{text-align:center;color:var(--muted);padding:20px 16px 32px;font-size:.95rem}
 @media (max-width:760px){.hero{grid-template-columns:1fr}}
+html[lang=en] [data-l=de],html[lang=de] [data-l=en]{display:none!important}
+.sprachwahl{display:flex;justify-content:flex-end;gap:6px;max-width:1040px;margin:0 auto 4px}
+.sprachwahl button{font:inherit;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 14px;cursor:pointer}
+.sprachwahl button[aria-pressed=true]{background:#fff;color:#262b38}
+.demo{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:start}
+.demo iframe{width:100%;height:760px;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
 </style></head><body>
-<header><img src="logo.jpg" alt="Logo der App Set Dance" width="112" height="112"><h1>Set Dance</h1><p>Irish Set Dancing im Takt mitverfolgen</p></header>
+<header>
+<div class="sprachwahl" role="group" aria-label="Language"><button type="button" data-set="en">EN</button><button type="button" data-set="de">DE</button></div>
+<img src="logo.jpg" alt="Logo der App Set Dance" width="112" height="112"><h1>Set Dance</h1><p data-l="en">Follow Irish set dancing in time</p>
+<p data-l="de">Irish Set Dancing im Takt mitverfolgen</p></header>
 <main>
 <div class="hero">
 <div class="bilder">
-<img src="bilder/tanzliste.jpg" alt="Auswahl der vier Tänze in der App" width="780" height="1560">
-<img src="bilder/tanzen.jpg" alt="Tanzansicht: Taktzähler, Zeichnung der Figur und markierter Erklärschritt" width="780" height="1560">
+<img src="bilder/tanzliste.jpg" alt="The four dances in the app" width="780" height="1560">
+<img src="bilder/tanzen.jpg" alt="Dance view: bar counter, drawing and highlighted step" width="780" height="1560">
 </div>
 <div>
+<div data-l="en">
+<h2>What the app does</h2>
+<ul>
+<li><b>Dance along:</b> the step you are on is highlighted in time with the music.</li>
+<li><b>Drawings:</b> a top view of the set and the dance hold, changing with the bars.</li>
+<li><b>Tempo:</b> tap five times on the “1”, or let it “listen” through the microphone (still experimental).</li>
+<li><b>Instructions in English or German.</b> The app’s menus and buttons are in German.</li>
+<li><b>Works offline:</b> no account, no ads, no subscription.</li>
+</ul>
+<p><small>The app and the drawings are still being tested. Where they differ, the original description is right.</small></p>
+</div>
+<div data-l="de">
 <h2>Das kann die App</h2>
 <ul>
 <li><b>Mittanzen:</b> Der Erklärschritt, der gerade dran ist, wird im Takt markiert.</li>
@@ -46,37 +68,62 @@ footer{text-align:center;color:var(--muted);padding:20px 16px 32px;font-size:.95
 <p><small>Die App und die Zeichnungen sind noch in der Erprobung. Bei Unterschieden gilt die Originalbeschreibung.</small></p>
 </div>
 </div>
+</div>
 
-<section class="box" id="download">
-<h2>Download</h2>
-<h3>1. App</h3>
-<p><a class="btn" href="https://github.com/Ralfsmart/SetDance-Download/releases/latest/download/SetDance.apk">APK herunterladen (Version 0.5)</a></p>
-<p><small>Android ab Version 8. Beim Installieren die „Installation aus dieser Quelle“ erlauben; eine Warnung ist möglich, weil die App nicht aus dem Play Store kommt.</small></p>
-<h3>2. Tänze</h3>
-<p>ZIP-Datei herunterladen (nicht entpacken) und in der App unter Zahnrad (Einstellungen), Hinzufügen, Paket installieren wählen.</p>
-<ul class="pk">
-<li><span><a href="pakete/Ballyvourney%20Jig%20Set.zip" download="Ballyvourney Jig Set.zip"><b>Ballyvourney Jig Set</b></a> <small>5 Figuren</small></span><a href="https://setdanceteacher.ie/ballyvourneyj.htm">Originalbeschreibung</a></li>
-<li><span><a href="pakete/Caledonian%20Set.zip" download="Caledonian Set.zip"><b>Caledonian Set</b></a> <small>6 Figuren</small></span><a href="https://setdanceteacher.ie/caledonian.htm">Originalbeschreibung</a></li>
-<li><span><a href="pakete/Connemara%20Reel%20Set.zip" download="Connemara Reel Set.zip"><b>Connemara Reel Set</b></a> <small>4 Figuren</small></span><a href="https://setdanceteacher.ie/CONNR.HTM">Originalbeschreibung</a></li>
-<li><span><a href="pakete/Hurry%20the%20Jug.zip" download="Hurry the Jug.zip"><b>Hurry the Jug</b></a> <small>6 Figuren</small></span><a href="https://setdanceteacher.ie/HURRYJUG.HTM">Originalbeschreibung</a></li>
-</ul>
-</section>
-
-<section class="box" id="tanzen">
-<h2>So tanzt du mit der App</h2>
-<ol>
-<li>Auf der Startseite „Tanzen“ wählen, dann den Tanz und die Figur.</li>
+<section class="box" id="demo">
+<h2 data-l="en">Try it here</h2>
+<h2 data-l="de">Gleich hier ausprobieren</h2>
+<div class="demo">
+<iframe id="demorahmen" title="Set Dance demo" allow="microphone" loading="lazy"></iframe>
+<div>
+<div data-l="en"><ol>
+<li>Choose a dance and a figure.</li>
+<li>If you like, press “Listen” and allow the microphone. The music has to come from a loudspeaker.</li>
+<li>Start the music and press “Start on the 1” on the first “1” of the figure. The introduction is counted in.</li>
+<li>If the display is off, move it with “Bar −” and “Bar +”, or tap the right step.</li>
+</ol>
+<p>No music at hand? Just press Start and watch the figure run.</p>
+<p><small>The demo runs in your browser. Sound from the microphone is only used on your device to find the tempo; it is not recorded or sent. Listening is still experimental and finds the tempo, not where the “1” is.</small></p></div>
+<div data-l="de"><ol>
+<li>Tanz und Figur wählen.</li>
 <li>Wer möchte, tippt „Mithören“ an und erlaubt das Mikrofon. Die Musik muss aus einem Lautsprecher kommen.</li>
 <li>Die Musik starten und auf der ersten „1“ der Figur „Start“ antippen. Das Vorspiel ist eingerechnet.</li>
 <li>Passt die Anzeige nicht: „Takt −“ und „Takt +“ verschieben sie, oder du tippst den richtigen Schritt an.</li>
 </ol>
+<p>Keine Musik zur Hand? Einfach Start drücken und die Figur laufen lassen.</p>
+<p><small>Die Demo läuft in deinem Browser. Der Ton vom Mikrofon wird nur auf deinem Gerät für das Tempo ausgewertet, nicht aufgenommen oder gesendet. Das Mithören ist noch ein Versuch und erkennt das Tempo, nicht die „1“.</small></p></div>
+</div>
+</div>
+</section>
+
+<section class="box" id="download">
+<h2>Download</h2>
+<h3 data-l="en">1. App</h3>
+<h3 data-l="de">1. App</h3>
+<p><a class="btn" href="https://github.com/Ralfsmart/SetDance-Download/releases/latest/download/SetDance.apk"><span data-l="en">Download APK (version 0.5)</span><span data-l="de">APK herunterladen (Version 0.5)</span></a></p>
+<p data-l="en"><small>Android 8 or newer. Allow “install from this source” when asked; you may see a warning because the app does not come from the Play Store.</small></p>
+<p data-l="de"><small>Android ab Version 8. Beim Installieren die „Installation aus dieser Quelle“ erlauben; eine Warnung ist möglich, weil die App nicht aus dem Play Store kommt.</small></p>
+<h3 data-l="en">2. Dances</h3>
+<h3 data-l="de">2. Tänze</h3>
+<p data-l="en">Download the ZIP file (do not unpack it). In the app choose the gear icon (settings), “Hinzufügen” (add), “Paket installieren” (install package).</p>
+<p data-l="de">ZIP-Datei herunterladen (nicht entpacken) und in der App unter Zahnrad (Einstellungen), Hinzufügen, Paket installieren wählen.</p>
+<ul class="pk">
+<li><span><a href="pakete/Ballyvourney%20Jig%20Set.zip" download="Ballyvourney Jig Set.zip"><b>Ballyvourney Jig Set</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/ballyvourneyj.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Caledonian%20Set.zip" download="Caledonian Set.zip"><b>Caledonian Set</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/caledonian.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Connemara%20Reel%20Set.zip" download="Connemara Reel Set.zip"><b>Connemara Reel Set</b></a> <small>4 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/CONNR.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Hurry%20the%20Jug.zip" download="Hurry the Jug.zip"><b>Hurry the Jug</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/HURRYJUG.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+</ul>
 </section>
 
 <section class="box" id="quelle">
-<h2>Herkunft der Tanzbeschreibungen</h2>
-<p>Die Tanzbeschreibungen stammen von <b>Joe O'Hara</b>, <a href="https://setdanceteacher.ie">setdanceteacher.ie</a>, und werden mit Erlaubnis verwendet. Study Notes Copyright © William Lynch 2007.</p>
-<p>Die deutsche Übersetzung und die Zeichnungen sind nicht Teil der Originalbeschreibungen.</p>
+<h2 data-l="en">Where the dance descriptions come from</h2>
+<h2 data-l="de">Herkunft der Tanzbeschreibungen</h2>
+<p data-l="en">The dance descriptions were written by <b>Joe O'Hara</b>, <a href="https://setdanceteacher.ie">setdanceteacher.ie</a>, and are used with permission. Study Notes Copyright © William Lynch 2007.</p>
+<p data-l="de">Die Tanzbeschreibungen stammen von <b>Joe O'Hara</b>, <a href="https://setdanceteacher.ie">setdanceteacher.ie</a>, und werden mit Erlaubnis verwendet. Study Notes Copyright © William Lynch 2007.</p>
+<p data-l="en">The German translation and the drawings are not part of the original descriptions.</p>
+<p data-l="de">Die deutsche Übersetzung und die Zeichnungen sind nicht Teil der Originalbeschreibungen.</p>
 </section>
 </main>
-<footer>Von Ralf Schultheiß &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></footer>
+<footer><span data-l="en">By</span><span data-l="de">Von</span> Ralf Schultheiß &middot; <a href="impressum.html"><span data-l="en">Legal notice</span><span data-l="de">Impressum</span></a> &middot; <a href="datenschutz.html"><span data-l="en">Privacy</span><span data-l="de">Datenschutz</span></a></footer>
+<script src="sprache.js"></script>
 </body></html>
