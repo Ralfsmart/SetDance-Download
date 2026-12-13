@@ -61,4 +61,12 @@ async function lade(name) {
   }
 }
 wahl.onchange = () => lade(wahl.value);
+
+// Umfang der Ansage wie in den Einstellungen der App; gilt ab dem nächsten angesagten Schritt.
+const umfangWahl = document.querySelector('#umfangwahl select');
+document.querySelector('#umfangwahl span').textContent = sprache === 'de' ? 'Ansage ' : 'Calls ';
+umfangWahl.append(...[['kopf', 'Nur Überschriften', 'Headings only'], ['teil', 'Überschriften und Teilüberschriften', 'Headings and sub-headings'],
+  ['alles', 'Alles vorlesen', 'Everything']].map(([wert, de, en]) => el('option', { value: wert }, sprache === 'de' ? de : en)));
+umfangWahl.value = window.Tanzen.umfang();
+umfangWahl.onchange = () => { ausgabe.probeEnde(); window.Tanzen.setzeUmfang(umfangWahl.value); };
 lade(TAENZE[0]);

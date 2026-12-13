@@ -2,5 +2,5 @@ header { display: none; }
 main { padding: 10px; }
 /* Die Sprache stellt die Seite um, nicht der Knopf der App. */
 #ansicht .tanz-sprache { display: none; }
-#tanzwahl { display: block; margin-bottom: 8px; }
+#tanzwahl, #umfangwahl { display: block; margin-bottom: 8px; }
 .mit-bild .tanz-bilder { height: min(34vh, 68vw); }
