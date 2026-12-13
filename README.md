@@ -12,7 +12,7 @@ und werden mit Erlaubnis verwendet. Study Notes Copyright © William Lynch 2007.
 Die Zeichnungen sind nicht Teil der Originalbeschreibungen.
 
 ## App
-**[SetDance.apk herunterladen](https://github.com/Ralfsmart/SetDance-Download/releases/latest/download/SetDance.apk)** (Version 0.5)
+**[SetDance.apk herunterladen](https://github.com/Ralfsmart/SetDance-Download/releases/latest/download/SetDance.apk)** (Version 0.7)
 
 Auf dem Handy öffnen und die Installation aus dieser Quelle erlauben.
 

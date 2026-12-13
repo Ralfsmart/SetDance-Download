@@ -1,5 +1,5 @@
-// Demo der Tanzansicht im Browser. tanzen.js ist unverändert aus der App; hier werden nur die
-// Pakete geladen und für ?lang=en die deutschen Bedientexte übersetzt.
+// Demo der Tanzansicht im Browser. tanzen.js ist unverändert aus der App (samt Sprachumschalter);
+// hier werden nur die Pakete geladen.
 'use strict';
 const sprache = new URLSearchParams(location.search).get('lang') === 'de' ? 'de' : 'en';
 document.documentElement.lang = sprache;
@@ -26,38 +26,22 @@ Element.prototype.scrollIntoView = function () {
   window.scrollBy({ top: r.bottom - window.innerHeight + 40, behavior: 'smooth' });
 };
 
-const EN = [
-  [/Start auf der „1“/g, 'Start on the “1”'], [/⏹ Stopp/g, '⏹ Stop'], [/^Tippen$/, 'Tap'],
-  [/🎤 Mithören aus/g, '🎤 Stop listening'], [/🎤 Mithören/g, '🎤 Listen'], [/^Takt ([−+])$/, 'Bar $1'], [/^Figur$/, 'Figure'],
-  [/^Figur beendet$/, 'Figure finished'], [/^Takt (\d+) von (\d+) · im Schritt (\d+) von (\d+)$/, 'Bar $1 of $2 · step bar $3 of $4'],
-  [/^Danach: /, 'Next: '], [/^([\d.]+) s je Takt$/, '$1 s per bar'], [/^Tempo noch unbekannt$/, 'Tempo not known yet'],
-  [/^Tempo kommt vom Mikrofon\.$/, 'Tempo comes from the microphone.'],
-  [/^Tempo geschätzt.*$/, 'Tempo estimated – more exact with “Listen” or 5 taps.'],
-  [/^Tipp (\d) von 5.*$/, 'Tap $1 of 5 – on every “1”.'],
-  [/^Mikrofon aus\.$/, 'Microphone off.'], [/^Hier ist kein Mikrofon verfügbar\.$/, 'No microphone available here.'],
-  [/^Mikrofon wird geöffnet …$/, 'Opening the microphone …'], [/^Mikrofon nicht freigegeben\.$/, 'Microphone not allowed.'],
-  [/^Mikrofon: höre zu\. Auf.*$/, 'Microphone: listening. Press Start on the “1”.'], [/^Mikrofon: höre zu …$/, 'Microphone: listening …'],
-  [/^Mikrofon: kein klarer Takt.*$/, 'Microphone: no clear beat – counting on steadily.'],
-  [/^Mikrofon: folgt der Musik \(Signal gut\)$/, 'Microphone: following the music (good signal)'],
-  [/^Mikrofon: folgt der Musik \(Signal schwach\)$/, 'Microphone: following the music (weak signal)'],
-  [/^Mikrofon: lernt den Takt \(Signal gut\)$/, 'Microphone: learning the beat (good signal)'],
-  [/^Mikrofon: lernt den Takt \(Signal schwach\)$/, 'Microphone: learning the beat (weak signal)']
-];
-
-function uebersetze(wurzel) {
-  const gang = document.createTreeWalker(wurzel, NodeFilter.SHOW_TEXT);
-  for (let n = gang.nextNode(); n; n = gang.nextNode()) {
-    // Die Tanzschritte selbst kommen schon in der richtigen Sprache aus dem Paket.
-    if (n.parentElement.closest('.tanz-liste, .tanz-jetzt, option')) continue;
-    const neu = EN.reduce((t, [a, b]) => t.replace(a, b), n.nodeValue);
-    if (neu !== n.nodeValue) n.nodeValue = neu;
-  }
-}
+// Ansage der Schritte über die Sprachausgabe des Browsers
+const ausgabe = {
+  sprechen(text, l, tempo) {
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = l === 'de' ? 'de-DE' : 'en-GB';
+    u.rate = tempo || 1;
+    speechSynthesis.speak(u);
+  },
+  probeEnde() { if (window.speechSynthesis) speechSynthesis.cancel(); }
+};
 
 const rahmen = document.getElementById('ansicht');
 const wahl = document.querySelector('#tanzwahl select');
 document.querySelector('#tanzwahl span').textContent = sprache === 'de' ? 'Tanz ' : 'Dance ';
-if (sprache === 'en') new MutationObserver(() => uebersetze(rahmen)).observe(rahmen, { childList: true, subtree: true, characterData: true });
 wahl.append(...TAENZE.map(t => el('option', { value: t }, t)));
 
 async function lade(name) {
@@ -70,7 +54,7 @@ async function lade(name) {
     if (wahl.value !== name) return;
     const buch = p.buecher[0], figuren = buch.kapitel.filter(window.Tanz.hatSchritte);
     rahmen.replaceChildren();
-    window.Tanzen.ansicht(figuren, el, button, muted, 'en', buch.tanzbilder).render(rahmen);
+    window.Tanzen.ansicht(figuren, el, button, muted, 'en', buch.tanzbilder, { quelle: window.Tanz.quelle(buch.kapitel), ausgabe }).render(rahmen);
     window.scrollTo(0, 0);
   } catch (e) {
     rahmen.replaceChildren(muted((sprache === 'de' ? 'Laden fehlgeschlagen: ' : 'Loading failed: ') + e.message));

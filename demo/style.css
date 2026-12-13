@@ -152,7 +152,9 @@ details.gruppe > summary { font-weight: 700; font-size: 1.1rem; padding: 12px 0;
 .tanz-jetzt { font-size: 1.1rem; font-weight: bold; margin: 8px 0; max-height: 22vh; overflow-y: auto; }
 .tanz-jetzt.bald { color: #d9730d; }
 .tanz-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
-.tanz-knoepfe .btn { flex: 1 1 40%; }
+.tanz-knoepfe .btn { flex: 1 1 40%; margin: 0; padding: 10px; }
+.tanz-sprache { margin-bottom: 8px; }
+.tanz-quelle { margin: 16px 2px; overflow-wrap: anywhere; }
 .tanz-kopf { font-weight: bold; margin: 12px 0 4px; }
 .tanz-schritt { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-left: 5px solid transparent; padding: 8px; }
 /* Gliederung wie in der Beschreibung: nummerierte Punkte mit hängendem Einzug, Unterpunkte mit Aufzählungszeichen */

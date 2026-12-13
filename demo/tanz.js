@@ -77,6 +77,19 @@
 
   const hatSchritte = kapitel => figur(kapitel, 0).schritte.length > 0;
 
-  const api = { figur, schrittIn, hatSchritte, takteAm };
+  // Absatz mit Autor, Link und Rechten aus dem Quellenkapitel eines Tanzes, sonst null.
+  function quelle(kapitel) {
+    const k = kapitel.find(x => /source|copyright|quelle|urheber/i.test(x.titel || ''));
+    return (k && k.absaetze.find(a => !a.h)) || null;
+  }
+  // „Joe O'Hara · setdanceteacher.ie“ für die Tanzliste
+  function quelleKurz(absatz) {
+    const text = absatz ? absatz.t : '';
+    const autor = /(?:written by|geschrieben von)\s+([^.]+)\./i.exec(text);
+    const seite = /https?:\/\/(?:www\.)?([^\/\s]+)/i.exec(text);
+    return [autor && autor[1], seite && seite[1]].filter(Boolean).join(' · ');
+  }
+
+  const api = { figur, schrittIn, hatSchritte, takteAm, quelle, quelleKurz };
   if (typeof module !== 'undefined') module.exports = api; else global.Tanz = api;
 })(this);
