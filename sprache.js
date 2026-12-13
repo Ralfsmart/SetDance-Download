@@ -8,7 +8,7 @@
     try { localStorage.setItem('sd.seite', l); } catch (e) { /* nur Komfort */ }
     document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === l)));
     const demo = document.getElementById('demorahmen');
-    if (demo) demo.src = 'demo/?lang=' + l;
+    if (demo) demo.src = 'demo/?v=12&lang=' + l;
   }
   document.querySelectorAll('[data-set]').forEach(b => { b.onclick = () => setze(b.dataset.set); });
   document.querySelectorAll('.mail').forEach(e => {
