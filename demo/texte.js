@@ -2,6 +2,7 @@
 // Läuft auch in Node (Tests).
 (function (global) {
   'use strict';
+  const K = typeof module !== 'undefined' ? require('./kern.js') : global.Kern;
 
   // ---------- Aussprache (entspricht werkzeuge/kapitel_erzeugen.py) ----------
   const AUSSPRACHE = [
@@ -308,7 +309,12 @@
     } else throw new Error('Dieses Format geht nicht. Möglich sind .docx, .txt und .md. PDF-Scans bitte vorher transkribieren.');
     const kapitel = kapitelAus(bloecke, kurz);
     if (!kapitel.length) throw new Error('In der Datei wurde kein Text gefunden.');
-    return { titel: kurz, kapitel, bilder, uebersprungen };
+    // „R“/„L“ ausschreiben, in der Sprache der Datei
+    const sprache = erkenneSprache(kapitel.flatMap(k => k.absaetze.map(a => a.t)).join(' ')) === 'de' ? 'de' : 'en';
+    const aus = t => K.ausschreiben(t, sprache);
+    const fertig = kapitel.map(k => ({ ...k, titel: aus(k.titel),
+      absaetze: k.absaetze.map(a => { const t = aus(a.t); return t === a.t ? a : { ...a, t, s: saetze(t) }; }) }));
+    return { titel: kurz, kapitel: fertig, bilder, uebersprungen };
   }
 
   // ---------- Text ausgeben und bearbeiten ----------

@@ -18,6 +18,10 @@
   const SPRACHE = 'sd.sprache';
   const gewaehlt = () => { try { return localStorage.getItem(SPRACHE) === 'en' ? 'en' : 'de'; } catch (e) { return 'de'; } };
   const ANSAGE = 'sd.ansage';
+  // Wie viel die Ansage sagt, wählt man in den Einstellungen.
+  const UMFANG = 'sd.ansage-umfang';
+  const umfang = () => { try { const w = localStorage.getItem(UMFANG); return w === 'kopf' || w === 'teil' ? w : 'alles'; } catch (e) { return 'alles'; } };
+  const setzeUmfang = w => { try { localStorage.setItem(UMFANG, w); return true; } catch (e) { return false; } };
   const ansageAn = () => { try { return localStorage.getItem(ANSAGE) !== 'aus'; } catch (e) { return true; } };
 
   // Alle Beschriftungen des Tanzbereichs; die gewählte Sprache gilt auch für die Erklärtexte.
@@ -25,8 +29,8 @@
     de: {
       titel: 'Tanzen', hilfe: 'Hilfe', sprache: 'Sprache für Bedienung und Erklärtexte',
       texteBeide: 'Erklärtexte Deutsch und Englisch', texteDe: 'Erklärtexte nur auf Deutsch', texteEn: 'Erklärtexte nur auf Englisch',
-      mitgeliefert: 'Mitgeliefert', figuren: n => n + ' Figuren', laden: 'Tanz-Paket laden (ZIP)',
-      leer: 'Noch kein Tanz geladen. Lade ein Paket (ZIP), dessen Schritte mit Taktangaben enden, zum Beispiel „… 8 bars“.',
+      mitgeliefert: 'Mitgeliefert', figuren: n => n + ' Figuren',
+      leer: 'Noch kein Tanz geladen. Installiere ein Paket unter Einstellungen (Zahnrad) → Hinzufügen.',
       figur: 'Figur', start: '▶ Start auf der „1“', stopp: '⏹ Stopp', tippen: 'Tippen', mithoeren: '🎤 Mithören', mithoerenAus: '🎤 Mithören aus',
       ansageEin: '🔊 Ansage: ein', ansageAus: '🔇 Ansage: aus', zurueck: 'Takt −', vor: 'Takt +',
       takte: n => n + ' Takte', vorspiel: 'Vorspiel', ende: 'Figur beendet', danach: 'Danach: ',
@@ -39,13 +43,13 @@
       folgt: gut => 'Mikrofon: folgt der Musik (Signal ' + (gut ? 'gut' : 'schwach') + ')',
       lernt: gut => 'Mikrofon: lernt den Takt (Signal ' + (gut ? 'gut' : 'schwach') + ')',
       keinMikro: 'Hier ist kein Mikrofon verfügbar.', oeffnet: 'Mikrofon wird geöffnet …',
-      offen: 'Mikrofon: höre zu. Auf der „1“ Start drücken.', verweigert: 'Mikrofon nicht freigegeben.'
+      offen: 'Mikrofon: höre zu. Auf der „1“ Start drücken.', verweigert: fehler => 'Mikrofon nicht freigegeben. Erlaube es in den Android-Einstellungen → Apps → Set Dance → Berechtigungen. (' + fehler + ')'
     },
     en: {
       titel: 'Dancing', hilfe: 'Help', sprache: 'Language for controls and explanations',
       texteBeide: 'Explanations in German and English', texteDe: 'Explanations in German only', texteEn: 'Explanations in English only',
-      mitgeliefert: 'Included', figuren: n => n + ' figures', laden: 'Load dance package (ZIP)',
-      leer: 'No dance loaded yet. Load a package (ZIP) whose steps end with a bar count, for example “… 8 bars”.',
+      mitgeliefert: 'Included', figuren: n => n + ' figures',
+      leer: 'No dance loaded yet. Install a package under Einstellungen (gear) → Hinzufügen.',
       figur: 'Figure', start: '▶ Start on the “1”', stopp: '⏹ Stop', tippen: 'Tap', mithoeren: '🎤 Listen', mithoerenAus: '🎤 Stop listening',
       ansageEin: '🔊 Calls: on', ansageAus: '🔇 Calls: off', zurueck: 'Bar −', vor: 'Bar +',
       takte: n => n + ' bars', vorspiel: 'Introduction', ende: 'Figure finished', danach: 'Next: ',
@@ -58,7 +62,7 @@
       folgt: gut => 'Microphone: following the music (signal ' + (gut ? 'good' : 'weak') + ')',
       lernt: gut => 'Microphone: learning the beat (signal ' + (gut ? 'good' : 'weak') + ')',
       keinMikro: 'No microphone available here.', oeffnet: 'Opening microphone …',
-      offen: 'Microphone: listening. Press Start on the “1”.', verweigert: 'Microphone access denied.'
+      offen: 'Microphone: listening. Press Start on the “1”.', verweigert: fehler => 'Microphone access denied. Allow it in the Android settings → Apps → Set Dance → Permissions. (' + fehler + ')'
     }
   };
   const worte = () => WORTE[gewaehlt()];
@@ -170,7 +174,8 @@
           // Den nächsten Schritt kurz vorher ansagen (rund 3,5 Sekunden, mindestens 2 Takte).
           if (ansage && ausgabe && laeuft && n && angesagt !== i + 1 && n.ab - takt <= Math.max(2, Math.ceil(3.5 / beat))) {
             angesagt = i + 1;
-            ausgabe.sprechen(ruf(n, s), ansageSprache(n), 1.15);
+            const ruf = Tanz.ansage(n, s, umfang(), lies);
+            if (ruf) ausgabe.sprechen(ruf, ansageSprache(n), 1.15);
           }
           zeigeBild(takt);
           if (i !== aktiv) {
@@ -180,9 +185,6 @@
           }
         }
 
-        // Kurzer Zuruf: ohne Nummer, Taktzahl und Klammern; eine neue Gruppe wird mit genannt.
-        const kurz = x => ohneZahl(lies(x)).replace(/\([^)]*\)/g, '').replace(/^\s*\d+[.)]\s*/, '').trim();
-        const ruf = (n, s) => (n.kopf && n.kopf !== s.kopf ? kurz(n.kopf).replace(/:$/, '') + ': ' : '') + kurz(n);
         // Fehlt die Übersetzung, liest die Stimme der Sprache, in der der Text wirklich steht.
         const ansageSprache = n => n.u || n.t === 'Vorspiel' ? sprache : buchSprache === 'de' ? 'de' : 'en';
         const still = () => { if (ausgabe) ausgabe.probeEnde(); };
@@ -290,7 +292,7 @@
             quelle.connect(knoten); knoten.connect(stumm); stumm.connect(ctx.destination); ctx.resume();
             mikro = { stream, ctx, tracker, knoten };
             mikroKnopf.textContent = W().mithoerenAus; meldeMikro('offen'); bildschirm(true);
-          }).catch(() => { meldeMikro('verweigert'); });
+          }).catch(e => { meldeMikro('verweigert', (e && e.name) || 'Fehler'); });
         }
 
         stopp();
@@ -315,5 +317,5 @@
     };
   }
 
-  global.Tanzen = { ansicht, stopp, schalter, worte, sprache: gewaehlt, lies: liesIn };
+  global.Tanzen = { umfang, setzeUmfang, ansicht, stopp, schalter, worte, sprache: gewaehlt, lies: liesIn };
 })(this);

@@ -284,7 +284,13 @@
       const res = makeCard(raw);
       if (res.error) errors.push('Zeile ' + row.line + ': ' + res.error);
       else if (!id || seen.has(id)) errors.push('Zeile ' + row.line + ': ID „' + csvId + '“ kommt doppelt vor');
-      else { seen.add(id); inDatei.add(schluessel); vergeben.add(id); cards.push(res.card); }
+      else {
+        seen.add(id); inDatei.add(schluessel); vergeben.add(id);
+        const k = res.card; // erst nach der ID, damit erneutes Einlesen dieselbe Karte trifft
+        for (const f of ['frage', 'kernbegriff', 'erklaerung', 'hinweis']) k[f] = ausschreiben(k[f]);
+        k.antworten = k.antworten.map(a => ausschreiben(a, k.spracheAntwort === 'de' ? 'de' : undefined));
+        cards.push(k);
+      }
     }
     return { cards, errors };
   }
@@ -373,7 +379,53 @@
     return false;
   }
 
-  const api = { neuereVersion, mitRueckrichtung, mitRichtung, istRueck, sprachcode, STANDARD, aktualisiere, ergaenzeJahresabrechnung, basis, freieId, hash, brauchtSammlung, passendeSammlung, originale, LETTERS, HEADER, MAX_BOX, decode, parseRows, parseCsv, toCsv, makeCard, autoId,
+  // „R“ und „L“ aus den Tanzbeschreibungen klingen vorgelesen falsch und werden beim Import ausgeschrieben:
+  // englisch „right“/„left“, deutsch „rechts“/„links“ bzw. vor einem Körperteil mit passender Endung („auf der linken Seite“).
+  const RL = /(^|[^\p{L}\p{N}\/&.-])([RL])(?![\p{L}\p{N}\/&’'-])/gu;
+  const DEUTSCH = /[äöüß]|(?:^|\s)(?:der|die|das|den|dem|und|mit|zur|auf|an|Seite|Takte?)(?=\s|$)/i;
+  // Geschlecht der Wörter, die in den Texten nach „R“/„L“ stehen
+  const WOERTER = { Seite: 'f', Hand: 'f', Faust: 'f', Schulter: 'f', Ferse: 'f', Hüfte: 'f', Arm: 'm', Fuß: 'm', Ellbogen: 'm',
+    Daumen: 'm', Knie: 'n', Bein: 'n', Hände: 'p', Arme: 'p', Füße: 'p' };
+
+  function endung(davor, wort) {
+    let art = WOERTER[wort];
+    if (art === 'm' && wort === 'Ellbogen' && /\b(?:die|beide|ihre|seine)$/i.test(davor.trimEnd())) art = 'p';
+    const d = (/[\p{L}]+$/u.exec(davor.trimEnd()) || [''])[0].toLowerCase();
+    if (/^(?:den|dem|des|im|am|beim|vom|zum|zur|ins)$/.test(d) || /^(?:ihr|sein|ein|d|dies|jed)e[nmrs]$/.test(d)) return 'en';
+    if (d === 'der') return art === 'm' ? 'e' : 'en';
+    if (d === 'die' || d === 'das') return art === 'p' ? 'en' : 'e';
+    if (/^(?:ihre|seine|eine|deine|jede)$/.test(d)) return art === 'p' ? 'en' : 'e';
+    if (/^(?:ihr|sein|ein|dein|kein)$/.test(d)) return art === 'n' ? 'es' : 'er';
+    if (/^(?:mit|bei|von|zu|in|an|auf|unter|über)$/.test(d)) return art === 'f' ? 'er' : art === 'p' ? 'en' : 'em';
+    return art === 'm' ? 'en' : art === 'n' ? 'es' : 'e';
+  }
+
+  function ausschreiben(text, sprache) {
+    const s = String(text == null ? '' : text);
+    // Karten tragen nach „Original:“ den englischen Wortlaut im selben Feld.
+    const teil = s.indexOf('Original:');
+    if (teil >= 0) return ausschreiben(s.slice(0, teil), sprache) + 'Original:' + ausschreiben(s.slice(teil + 9), 'en');
+    const deutsch = sprache ? sprache === 'de' : DEUTSCH.test(s);
+    return s.replace(RL, (treffer, vor, buchstabe, stelle) => {
+      const davor = s.slice(0, stelle) + vor, danach = s.slice(stelle + treffer.length);
+      const rechts = buchstabe === 'R';
+      let wort;
+      if (!deutsch) wort = rechts ? 'right' : 'left';
+      else {
+        const stamm = rechts ? 'recht' : 'link';
+        const folgt = (/^[  ](\p{Lu}\p{Ll}+)/u.exec(danach) || [])[1];
+        if (WOERTER[folgt]) wort = stamm + endung(davor, folgt);
+        else if (/\b(?:ihrer|seiner|zur|der)\s$/i.test(davor)) wort = stamm + 'en';
+        else if (/\bin\s$/i.test(davor)) wort = 'der ' + stamm + 'en';
+        else wort = stamm + 's';
+      }
+      // Am Satzanfang groß weiterschreiben
+      if (/(?:^|[.!?:]\s+|^[-•*]\s*)$/.test(davor) && !/:\s+$/.test(davor)) wort = wort[0].toUpperCase() + wort.slice(1);
+      return vor + wort;
+    });
+  }
+
+  const api = { ausschreiben, neuereVersion, mitRueckrichtung, mitRichtung, istRueck, sprachcode, STANDARD, aktualisiere, ergaenzeJahresabrechnung, basis, freieId, hash, brauchtSammlung, passendeSammlung, originale, LETTERS, HEADER, MAX_BOX, decode, parseRows, parseCsv, toCsv, makeCard, autoId,
     fields, planImport, applyImport, review, shuffle, pickSession, stats };
   if (typeof module !== 'undefined') module.exports = api; else global.Kern = api;
 })(this);

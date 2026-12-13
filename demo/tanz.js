@@ -90,6 +90,34 @@
     return [autor && autor[1], seite && seite[1]].filter(Boolean).join(' · ');
   }
 
-  const api = { figur, schrittIn, hatSchritte, takteAm, quelle, quelleKurz };
+  // Ein Absatz ohne Nummer, Taktzahl und Klammern
+  const blank = t => t.replace(ENDZAHL, '.').replace(/\([^)]*\)/g, '').replace(/\s+([.,:])/g, '$1').replace(/\s{2,}/g, ' ')
+    .replace(/^\s*\d+[.)]\s*/, '').trim();
+  // Sein Anfang: bis zum Doppelpunkt, sonst bis zum ersten Komma oder Punkt ab vier Wörtern.
+  function anfang(t) {
+    const doppel = t.indexOf(':');
+    if (doppel > 0 && doppel < 60) return t.slice(0, doppel);
+    let ende = 0;
+    for (const m of t.matchAll(/[,.;](?=\s|$)/g)) {
+      ende = m.index;
+      if (t.slice(0, ende).split(/\s+/).length >= 4) break;
+    }
+    return (ende ? t.slice(0, ende) : t).replace(/[.,;:]$/, '');
+  }
+
+  // Was die Ansage für den nächsten Schritt n nach dem Schritt s sagt, als Liste von Texten ('' = nichts).
+  // umfang: 'alles' · 'teil' = Überschriften und Teilüberschriften · 'kopf' = nur Überschriften.
+  // Überschrift ist eine Zwischenzeile („Top couples:“) oder ein nummerierter Hauptpunkt, Teilüberschrift der
+  // Anfang eines Schritts: bis zum Doppelpunkt, sonst bis zum ersten Komma oder Punkt ab vier Wörtern.
+  function ansage(n, s, umfang, text) {
+    const ohne = x => blank(text(x));
+    const kurz = x => anfang(ohne(x));
+    const neu = n.kopf && n.kopf !== s.kopf ? ohne(n.kopf).replace(/[.:]$/, '') : '';
+    const haupt = !n.kopf && /^\s*\d+[.)]/.test(n.t);
+    const rest = umfang === 'kopf' ? (haupt ? kurz(n) : '') : umfang === 'teil' ? kurz(n) : ohne(n);
+    return neu && rest ? neu + ': ' + rest : neu || rest;
+  }
+
+  const api = { ansage, blank, anfang, figur, schrittIn, hatSchritte, takteAm, quelle, quelleKurz };
   if (typeof module !== 'undefined') module.exports = api; else global.Tanz = api;
 })(this);
