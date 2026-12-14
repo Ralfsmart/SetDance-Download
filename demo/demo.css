@@ -2,5 +2,9 @@ header { display: none; }
 main { padding: 10px; }
 /* Die Sprache stellt die Seite um, nicht der Knopf der App. */
 #ansicht .tanz-sprache { display: none; }
-#tanzwahl, #umfangwahl { display: block; margin-bottom: 8px; }
-.mit-bild .tanz-bilder { height: min(34vh, 68vw); }
+#tanzwahl, #umfangwahl { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
+#tanzwahl select, #umfangwahl select { flex: 1; min-width: 0; margin: 0; padding: 5px 8px; }
+/* Die App füllt mit main den Bildschirm; in der Demo steckt die Ansicht eine Ebene tiefer. */
+body.tanzt main > #ansicht { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+#ansicht > * { flex: none; }
+#ansicht > .tanz-text { position: relative; flex: 1 1 0; min-height: 90px; overflow-y: auto; }

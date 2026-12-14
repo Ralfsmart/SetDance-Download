@@ -1,10 +1,11 @@
 // Ansicht „Tanzen“: Die Erklärschritte einer Figur werden im Takt der Musik markiert.
-// Die „1“ gibt der Tänzer vor (Start oder 5× tippen), „Mithören“ führt das Tempo über das Mikrofon nach.
+// Die „1“ gibt der Tänzer vor (Schritt antippen oder 5× tippen), „Mithören“ führt das Tempo über das Mikrofon nach.
 (function (global) {
   'use strict';
   const Tanz = global.Tanz;
   const MERKER = 'sd.tempo';
   let laufend = null; // Aufräumen der offenen Ansicht
+  const getippt = new Set(); // Rhythmen, deren Tempo der Tänzer in dieser Sitzung selbst getippt hat
 
   const gemerkt = () => { try { return JSON.parse(localStorage.getItem(MERKER)) || {}; } catch (e) { return {}; } };
   const merke = (rhythmus, beat) => {
@@ -31,38 +32,38 @@
       texteBeide: 'Erklärtexte Deutsch und Englisch', texteDe: 'Erklärtexte nur auf Deutsch', texteEn: 'Erklärtexte nur auf Englisch',
       mitgeliefert: 'Mitgeliefert', figuren: n => n + ' Figuren',
       leer: 'Noch kein Tanz geladen. Installiere ein Paket unter Einstellungen (Zahnrad) → Hinzufügen.',
-      figur: 'Figur', start: '▶ Start auf der „1“', stopp: '⏹ Stopp', tippen: 'Tippen', mithoeren: '🎤 Mithören', mithoerenAus: '🎤 Mithören aus',
-      ansageEin: '🔊 Ansage: ein', ansageAus: '🔇 Ansage: aus', zurueck: 'Takt −', vor: 'Takt +',
-      takte: n => n + ' Takte', vorspiel: 'Vorspiel', ende: 'Figur beendet', danach: 'Danach: ',
+      vorige: 'Vorige Figur', naechste: 'Nächste Figur', stopp: '⏹ Stopp', tippen: 'Tippen', mithoeren: '🎤 Mithören', mithoerenAus: '🎤 Mithören aus',
+      ansageEin: '🔊 Ansage: ein', ansageAus: '🔇 Ansage: aus',
+      takte: n => n + ' Takte', vorspiel: 'Vorspiel', ende: 'Figur beendet',
       zaehler: (a, b, c, d) => 'Takt ' + a + ' von ' + b + ' · im Schritt ' + c + ' von ' + d,
       tempo: b => b.toFixed(2).replace('.', ',') + ' s je Takt', tempoFehlt: 'Tempo noch unbekannt',
       gleich: 'Side Couples tanzen dasselbe – das Bild zeigt die Top Couples.',
-      tempoMikro: 'Tempo kommt vom Mikrofon.', geschaetzt: 'Tempo geschätzt – genauer mit „Mithören“ oder 5× tippen.',
+      tempoMikro: 'Tempo kommt vom Mikrofon.', gelernt: 'Tempo aus deinen Tipps berechnet.', geschaetzt: 'Tempo geschätzt – genauer mit „Mithören“ oder 5× tippen.',
       tipp: n => 'Tipp ' + n + ' von 5 – auf jede „1“.',
       mikroAus: 'Mikrofon aus.', hoert: 'Mikrofon: höre zu …', schwach: 'Mikrofon: kein klarer Takt – ich zähle gleichmäßig weiter.',
       folgt: gut => 'Mikrofon: folgt der Musik (Signal ' + (gut ? 'gut' : 'schwach') + ')',
       lernt: gut => 'Mikrofon: lernt den Takt (Signal ' + (gut ? 'gut' : 'schwach') + ')',
       keinMikro: 'Hier ist kein Mikrofon verfügbar.', oeffnet: 'Mikrofon wird geöffnet …',
-      offen: 'Mikrofon: höre zu. Auf der „1“ Start drücken.', verweigert: fehler => 'Mikrofon nicht freigegeben. Erlaube es in den Android-Einstellungen → Apps → Set Dance → Berechtigungen. (' + fehler + ')'
+      offen: 'Mikrofon: höre zu. Auf der „1“ den ersten Schritt antippen.', verweigert: fehler => 'Mikrofon nicht freigegeben. Erlaube es in den Android-Einstellungen → Apps → Set Dance → Berechtigungen. (' + fehler + ')'
     },
     en: {
       titel: 'Dancing', hilfe: 'Help', sprache: 'Language for controls and explanations',
       texteBeide: 'Explanations in German and English', texteDe: 'Explanations in German only', texteEn: 'Explanations in English only',
       mitgeliefert: 'Included', figuren: n => n + ' figures',
       leer: 'No dance loaded yet. Install a package under Einstellungen (gear) → Hinzufügen.',
-      figur: 'Figure', start: '▶ Start on the “1”', stopp: '⏹ Stop', tippen: 'Tap', mithoeren: '🎤 Listen', mithoerenAus: '🎤 Stop listening',
-      ansageEin: '🔊 Calls: on', ansageAus: '🔇 Calls: off', zurueck: 'Bar −', vor: 'Bar +',
-      takte: n => n + ' bars', vorspiel: 'Introduction', ende: 'Figure finished', danach: 'Next: ',
+      vorige: 'Previous figure', naechste: 'Next figure', stopp: '⏹ Stop', tippen: 'Tap', mithoeren: '🎤 Listen', mithoerenAus: '🎤 Stop listening',
+      ansageEin: '🔊 Calls: on', ansageAus: '🔇 Calls: off',
+      takte: n => n + ' bars', vorspiel: 'Introduction', ende: 'Figure finished',
       zaehler: (a, b, c, d) => 'Bar ' + a + ' of ' + b + ' · step bar ' + c + ' of ' + d,
       tempo: b => b.toFixed(2) + ' s per bar', tempoFehlt: 'Tempo not yet known',
       gleich: 'Side couples dance the same – the picture shows the top couples.',
-      tempoMikro: 'Tempo comes from the microphone.', geschaetzt: 'Tempo guessed – better with “Listen” or 5 taps.',
+      tempoMikro: 'Tempo comes from the microphone.', gelernt: 'Tempo worked out from your taps.', geschaetzt: 'Tempo guessed – better with “Listen” or 5 taps.',
       tipp: n => 'Tap ' + n + ' of 5 – on every “1”.',
       mikroAus: 'Microphone off.', hoert: 'Microphone: listening …', schwach: 'Microphone: no clear beat – counting on steadily.',
       folgt: gut => 'Microphone: following the music (signal ' + (gut ? 'good' : 'weak') + ')',
       lernt: gut => 'Microphone: learning the beat (signal ' + (gut ? 'good' : 'weak') + ')',
       keinMikro: 'No microphone available here.', oeffnet: 'Opening microphone …',
-      offen: 'Microphone: listening. Press Start on the “1”.', verweigert: fehler => 'Microphone access denied. Allow it in the Android settings → Apps → Set Dance → Permissions. (' + fehler + ')'
+      offen: 'Microphone: listening. Tap the first step on the “1”.', verweigert: fehler => 'Microphone access denied. Allow it in the Android settings → Apps → Set Dance → Permissions. (' + fehler + ')'
     }
   };
   const worte = () => WORTE[gewaehlt()];
@@ -81,17 +82,20 @@
   function stopp() { if (laufend) laufend(); laufend = null; }
 
   // buchSprache: Sprache des Haupttexts (t); u ist die Übersetzung in die jeweils andere.
-  // extra: quelle (Absatz mit Autor und Link), ausgabe (Sprachausgabe der App)
+  // extra: name (Tanz), quelle (Absatz mit Autor und Link), ausgabe (Sprachausgabe der App)
   function ansicht(figuren, el, button, muted, buchSprache, tanzbilder, extra) {
     let nr = 0;
-    const { quelle, ausgabe } = extra || {};
+    const { name, quelle, ausgabe } = extra || {};
+    const kopfzeile = () => worte().titel + (name ? ' · ' + name : '');
     return {
-      get title() { return worte().titel; },
+      get title() { return kopfzeile(); },
       render(main) {
         let fig = Tanz.figur(figuren[nr]), beat = gemerkt()[fig.rhythmus] || null;
         let ref = null, laeuft = false, stelle = 0, aktiv = -1, tipps = [], bild = 0, mikro = null, zuletztRegel = 0;
+        let geraten = false; // Tempo nur angenommen, weder getippt noch eingelernt
+        let anker = null; // letzter angetippter Schritt { t, takt }, daraus wird das Tempo berechnet
         let sprache = gewaehlt(), ansage = ansageAn(), angesagt = -1;
-        let hinweisStand = null, mikroStand = ['mikroAus'];
+        let hinweisStand = null, mikroStand = null; // erst melden, wenn das Mikrofon benutzt wird
         const W = () => WORTE[sprache];
         const zweisprachig = figuren.some(k => k.absaetze.some(a => a.u));
         // Text eines Schritts oder einer Gruppe in der gewählten Sprache
@@ -102,14 +106,9 @@
           return (kopf && kopf.h && kopf.t === k.titel ? lies(kopf) : k.titel).replace(/^(?:Kapitel|Chapter) \d+:\s*/, '');
         };
 
-        const gross = el('div', { className: 'tanz-jetzt' }), danach = el('div', { className: 'muted' });
         const zaehler = el('strong', {}), tempoText = el('div', { className: 'muted' });
         const hinweis = el('div', { className: 'muted' }), mikroText = el('div', { className: 'muted' });
         const liste = el('div', { className: 'tanz-liste' });
-        const wahl = el('select', { onchange: e => wechsle(Number(e.target.value)) },
-          figuren.map((k, i) => el('option', { value: String(i) }, figurName(k))));
-        wahl.value = String(nr);
-
         // Zeichnung zum laufenden Takt, daneben die Haltung dazu
         // Zwei Bilder übereinander: das neue blendet ein, während das alte ausblendet.
         const lagen = [el('img', { className: 'tanz-bild', alt: '' }), el('img', { className: 'tanz-bild', alt: '' })];
@@ -125,8 +124,6 @@
           if (schluessel === bildEintrag) return;
           bildEintrag = schluessel;
           bildFeld.style.display = z ? '' : 'none';
-          // Mit Bild ist der große Text darunter überflüssig, ohne Bild wird er gebraucht.
-          gross.style.display = danach.style.display = z ? 'none' : '';
           bildHinweis.textContent = !z || z.hinweis !== 'side' ? '' : W().gleich;
           if (!z) return;
           const url = tanzbilder.bilder[z.bild];
@@ -158,6 +155,7 @@
         }
 
         function zeige() {
+          markiere();
           if (laeuft && beat && ref !== null) {
             stelle = Math.max(0, Math.floor((jetzt() - ref) / beat));
             if (stelle >= fig.gesamt) { stelle = fig.gesamt; halt(); }
@@ -165,11 +163,8 @@
           const fertig = stelle >= fig.gesamt, takt = Math.min(stelle + 1, fig.gesamt);
           const i = Tanz.schrittIn(fig, takt), s = fig.schritte[i], n = fig.schritte[i + 1];
           zaehler.textContent = fertig ? W().ende : W().zaehler(takt, fig.gesamt, takt - s.ab + 1, s.takte);
-          gross.textContent = (s.kopf ? lies(s.kopf).replace(/^\d+\.\s*/, '') + ' ' : '') + mitZahl(s);
           const bald = !fertig && n !== undefined && n.ab - takt <= 2;
-          gross.classList.toggle('bald', bald);
-          zaehler.classList.toggle('bald', bald); // der Zähler bleibt auch mit Bild sichtbar
-          danach.textContent = n && !fertig ? W().danach + mitZahl(n) : '';
+          zaehler.classList.toggle('bald', bald);
           tempoText.textContent = beat ? W().tempo(beat) : W().tempoFehlt;
           // Den nächsten Schritt kurz vorher ansagen (rund 3,5 Sekunden, mindestens 2 Takte).
           if (ansage && ausgabe && laeuft && n && angesagt !== i + 1 && n.ab - takt <= Math.max(2, Math.ceil(3.5 / beat))) {
@@ -181,7 +176,11 @@
           if (i !== aktiv) {
             aktiv = i;
             fig.zeilen.forEach((z, k) => z.classList.toggle('aktiv', k === i));
-            if (laeuft) fig.zeilen[i].scrollIntoView({ behavior: 'smooth', block: tanzbilder ? 'end' : 'center' });
+            // Nur der Textbereich rollt; Knöpfe und Bild bleiben stehen.
+            if (laeuft) {
+              const z = fig.zeilen[i];
+              textFeld.scrollTo({ top: z.offsetTop - Math.max(0, textFeld.clientHeight - z.offsetHeight) / 2, behavior: 'smooth' });
+            }
           }
         }
 
@@ -197,10 +196,13 @@
         function regle(t) {
           if (!mikro || !laeuft || ref === null || !beat || t - zuletztRegel < 0.5) return;
           zuletztRegel = t;
-          const e = mikro.tracker.schritt(t, ref, beat);
+          if (geraten) mikro.tracker.ohneTempo(); else mikro.tracker.mitTempo(getippt.has(fig.rhythmus));
+          const e = mikro.tracker.schritt(t, ref, beat, fig.rhythmus);
           if (!e) { meldeMikro('hoert'); return; }
           if (e.schwach) { meldeMikro('schwach'); return; }
-          beat = e.beat; ref = e.ref; merke(fig.rhythmus, beat);
+          beat = e.beat; ref = e.ref;
+          // Erst das eingelernte Tempo merken, nicht schon die Versuche davor.
+          if (e.eingelernt) { geraten = false; merke(fig.rhythmus, beat); }
           meldeMikro(e.eingelernt ? 'folgt' : 'lernt', e.guete > 0.45);
         }
 
@@ -211,45 +213,41 @@
           if (laeuft) bild = requestAnimationFrame(schleife);
         }
         function los() { laeuft = true; bildschirm(true); cancelAnimationFrame(bild); schleife(); }
-        function halt() { laeuft = false; cancelAnimationFrame(bild); bildschirm(!!mikro); }
+        function halt() { laeuft = false; anker = null; cancelAnimationFrame(bild); bildschirm(!!mikro); markiere(); }
+        // Gelb nur, solange gezählt wird: So sieht man nach dem Antippen sofort, dass es läuft.
+        function markiere() { [liste, kasten].forEach(x => x.classList.toggle('laeuft', laeuft)); }
         // Stopp von Hand bricht auch eine laufende Ansage ab.
         function anhalten() { halt(); still(); }
 
-        // „Start“ auf der „1“: Takt 1 beginnt jetzt.
-        function start() {
-          tipps = [];
-          angesagt = -1;
-          if (!beat) { beat = 1.0; melde(mikro ? 'tempoMikro' : 'geschaetzt'); }
-          else melde();
-          if (mikro) mikro.tracker.ohneTempo();
-          ref = jetzt(); stelle = 0; aktiv = -1; los();
-        }
         function tippe() {
           const t = jetzt();
           if (tipps.length && t - tipps[tipps.length - 1] > 3) tipps = [];
           tipps.push(t);
           if (tipps.length < 5) { melde('tipp', tipps.length); return; }
-          beat = (tipps[4] - tipps[0]) / 4; ref = tipps[0]; tipps = []; aktiv = -1; angesagt = -1;
+          beat = (tipps[4] - tipps[0]) / 4; geraten = false; ref = tipps[0]; tipps = []; aktiv = -1; angesagt = -1;
+          anker = { t: ref, takt: 1 };
+          getippt.add(fig.rhythmus);
           merke(fig.rhythmus, beat); melde(); los();
         }
+        // Schritt auf der „1“ antippen: Er beginnt jetzt.
         function springe(takt) {
-          angesagt = -1; still();
-          if (!beat) { stelle = takt - 1; zeige(); return; }
-          ref = jetzt() - (takt - 1) * beat; stelle = takt - 1; aktiv = -1;
+          tipps = []; angesagt = -1; still();
+          const t = jetzt(), lern = Tanz.tempoAusTipps(anker, { t, takt }, beat, geraten);
+          anker = lern.anker;
+          if (lern.beat) { beat = lern.beat; geraten = false; getippt.add(fig.rhythmus); merke(fig.rhythmus, beat); }
+          // Ohne bekanntes Tempo läuft es mit angenommenem Tempo los.
+          if (!beat) { beat = 1.0; geraten = true; }
+          melde(lern.beat ? 'gelernt' : geraten ? (mikro ? 'tempoMikro' : 'geschaetzt') : null);
+          ref = t - (takt - 1) * beat; stelle = takt - 1; aktiv = -1;
           if (laeuft) zeige(); else los();
-        }
-        function schiebe(d) {
-          if (ref !== null && beat) ref -= d * beat;
-          stelle = Math.max(0, Math.min(fig.gesamt - 1, stelle + d));
-          zeige();
         }
         function wechsle(i) {
           halt(); still(); nr = i; fig = Tanz.figur(figuren[nr]);
-          beat = gemerkt()[fig.rhythmus] || null; ref = null; stelle = 0; tipps = []; angesagt = -1; melde();
-          zeichneListe(); zeige();
+          beat = gemerkt()[fig.rhythmus] || null; geraten = false; ref = null; stelle = 0; tipps = []; angesagt = -1; melde();
+          zeichneListe(); textFeld.scrollTop = 0; beschrifteFigur(); zeige();
         }
 
-        const startKnopf = button('', start, 'primary'), stoppKnopf = button('', anhalten), tippKnopf = button('', tippe);
+        const stoppKnopf = button('', anhalten), tippKnopf = button('', tippe);
         const mikroKnopf = button('', () => { if (mikro) mikroAus(); else mikroAn(); });
         const ansageKnopf = button('', () => {
           ansage = !ansage; angesagt = -1;
@@ -257,20 +255,24 @@
           if (!ansage) still();
           beschrifte();
         });
-        const zurueckKnopf = button('', () => schiebe(-1)), vorKnopf = button('', () => schiebe(1));
-        const sprachFeld = el('div', {}), figurWort = el('span', {}), quellText = el('div', { className: 'muted tanz-quelle' });
+        const linksKnopf = button('‹', () => wechsle(nr - 1)), rechtsKnopf = button('›', () => wechsle(nr + 1));
+        const figurText = el('strong', {});
+        function beschrifteFigur() {
+          figurText.textContent = figurName(figuren[nr]);
+          linksKnopf.disabled = nr === 0; rechtsKnopf.disabled = nr === figuren.length - 1;
+        }
+        const sprachFeld = el('div', {}), quellText = el('div', { className: 'muted tanz-quelle' });
         function beschrifte() {
           sprachFeld.replaceChildren(schalter(el, button, () => { sprache = gewaehlt(); still(); beschrifte(); zeichneListe(); zeige(); }),
             zweisprachig ? '' : muted(buchSprache === 'de' ? W().texteDe : W().texteEn));
-          figurWort.textContent = W().figur;
-          Array.from(wahl.options).forEach((o, i) => { o.textContent = figurName(figuren[i]); });
-          startKnopf.textContent = W().start; stoppKnopf.textContent = W().stopp; tippKnopf.textContent = W().tippen;
+          beschrifteFigur();
+          linksKnopf.setAttribute('aria-label', W().vorige); rechtsKnopf.setAttribute('aria-label', W().naechste);
+          stoppKnopf.textContent = W().stopp; tippKnopf.textContent = W().tippen;
           mikroKnopf.textContent = mikro ? W().mithoerenAus : W().mithoeren;
           ansageKnopf.textContent = ansage ? W().ansageEin : W().ansageAus;
-          zurueckKnopf.textContent = W().zurueck; vorKnopf.textContent = W().vor;
           quellText.textContent = quelle ? liesIn(quelle, buchSprache) : '';
           const titel = document.getElementById('title');
-          if (titel) titel.textContent = W().titel;
+          if (titel) titel.textContent = kopfzeile();
           zeigeMeldungen();
         }
 
@@ -296,20 +298,18 @@
         }
 
         stopp();
-        laufend = () => { laeuft = false; cancelAnimationFrame(bild); still(); mikroAus(); bildschirm(false); };
+        laufend = () => { document.body.classList.remove('tanzt'); laeuft = false; cancelAnimationFrame(bild); still(); mikroAus(); bildschirm(false); };
 
+        const kasten = el('div', { className: 'box tanz-kasten' }, zaehler, tempoText);
+        const textFeld = el('div', { className: 'tanz-text' }, liste, sprachFeld, quellText);
+        // Von oben: Figur, Knöpfe, Takt; dann der Text zum Rollen, unten fest das Bild.
+        document.body.classList.add('tanzt');
+        document.body.style.setProperty('--kopf', document.querySelector('header').offsetHeight + 'px');
         main.append(
-          sprachFeld,
-          el('label', {}, figurWort, wahl),
-          // Die Knöpfe stehen über dem Kasten, damit die Bilder sie nicht nach unten schieben.
-          el('div', { className: 'tanz-knoepfe' },
-            startKnopf, stoppKnopf, tippKnopf, mikroKnopf, zurueckKnopf, vorKnopf, ansageKnopf),
-          hinweis, mikroText,
-          el('div', { className: 'box tanz-kasten' + (tanzbilder ? ' mit-bild' : '') }, zaehler,
-            tanzbilder ? bildFeld : '', tanzbilder ? bildHinweis : '', gross, danach, tempoText),
-          liste, quellText);
-        // Der Kasten mit dem aktuellen Schritt bleibt unter der Kopfzeile stehen.
-        main.querySelector('.tanz-kasten').style.top = document.querySelector('header').offsetHeight + 'px';
+          el('div', { className: 'tanz-figur' }, linksKnopf, figurText, rechtsKnopf),
+          el('div', { className: 'tanz-knoepfe' }, mikroKnopf, ansageKnopf, stoppKnopf, tippKnopf),
+          hinweis, mikroText, kasten, textFeld);
+        if (tanzbilder) main.append(bildHinweis, bildFeld);
         beschrifte();
         zeichneListe();
         zeige();

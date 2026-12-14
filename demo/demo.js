@@ -20,12 +20,6 @@ function el(tag, attrs, ...children) {
 const button = (text, onclick, cls) => el('button', { type: 'button', className: 'btn ' + (cls || ''), onclick }, text);
 const muted = text => el('div', { className: 'muted' }, text);
 
-// Nur innerhalb der Demo rollen, damit die umgebende Seite nicht mitspringt.
-Element.prototype.scrollIntoView = function () {
-  const r = this.getBoundingClientRect();
-  window.scrollBy({ top: r.bottom - window.innerHeight + 40, behavior: 'smooth' });
-};
-
 // Ansage der Schritte über die Sprachausgabe des Browsers
 const ausgabe = {
   sprechen(text, l, tempo) {

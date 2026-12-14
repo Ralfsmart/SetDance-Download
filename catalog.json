@@ -1,8 +1,8 @@
 {
   "app": {
-    "version": "0.11",
+    "version": "0.19",
     "datei": "SetDance.apk",
     "url": "https://github.com/Ralfsmart/SetDance-Download/releases/latest/download/SetDance.apk",
-    "aenderungen": "Mikrofon zum Mithören geht jetzt. R und L werden ausgeschrieben (Tanz-Pakete neu installieren). Ansage und Vorlesen: Umfang wählbar. Karten mit Fachbegriff und Übersetzung."
+    "aenderungen": "Neue Tanzansicht. Schritt antippen statt Start. Bessere Takterkennung, Tempo wird auch aus angetippten Schritten gelernt."
   }
 }

@@ -31,7 +31,7 @@ html[lang=en] [data-l=de],html[lang=de] [data-l=en]{display:none!important}
 .sprachwahl button{font:inherit;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 14px;cursor:pointer}
 .sprachwahl button[aria-pressed=true]{background:#fff;color:#262b38}
 .demo{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:start}
-.demo iframe{width:100%;height:760px;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.demo iframe{width:100%;height:860px;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.2)}
 @media (max-width:760px){.demo{grid-template-columns:1fr}}
 </style></head><body>
 <header>
@@ -90,18 +90,18 @@ html[lang=en] [data-l=de],html[lang=de] [data-l=en]{display:none!important}
 <div data-l="en"><ol>
 <li>Choose a dance and a figure.</li>
 <li>If you like, press “Listen” and allow the microphone. The music has to come from a loudspeaker.</li>
-<li>Start the music and press “Start on the 1” on the first “1” of the figure. The introduction is counted in.</li>
-<li>If the display is off, move it with “Bar −” and “Bar +”, or tap the right step.</li>
+<li>Start the music and, on the “1”, tap the first step in the list (or the one that begins there). Yellow means the app is counting.</li>
+<li>If the display is off, tap the right step on its “1”, or tap “Tap” on five successive “1”s.</li>
 </ol>
-<p>No music at hand? Just press Start and watch the figure run.</p>
+<p>No music at hand? Just tap the first step and watch the figure run.</p>
 <p><small>The demo runs in your browser. Sound from the microphone is only used on your device to find the tempo; it is not recorded or sent. Listening is still experimental and finds the tempo, not where the “1” is.</small></p></div>
 <div data-l="de"><ol>
 <li>Tanz und Figur wählen.</li>
 <li>Wer möchte, tippt „Mithören“ an und erlaubt das Mikrofon. Die Musik muss aus einem Lautsprecher kommen.</li>
-<li>Die Musik starten und auf der ersten „1“ der Figur „Start“ antippen. Das Vorspiel ist eingerechnet.</li>
-<li>Passt die Anzeige nicht: „Takt −“ und „Takt +“ verschieben sie, oder du tippst den richtigen Schritt an.</li>
+<li>Die Musik starten und auf der „1“ den ersten Schritt in der Liste antippen (oder den, der dort beginnt). Gelb heißt: Die App zählt mit.</li>
+<li>Passt die Anzeige nicht: den richtigen Schritt auf seiner „1“ antippen oder 5-mal auf die „1“ „Tippen“.</li>
 </ol>
-<p>Keine Musik zur Hand? Einfach Start drücken und die Figur laufen lassen.</p>
+<p>Keine Musik zur Hand? Einfach den ersten Schritt antippen und die Figur laufen lassen.</p>
 <p><small>Die Demo läuft in deinem Browser. Der Ton vom Mikrofon wird nur auf deinem Gerät für das Tempo ausgewertet, nicht aufgenommen oder gesendet. Das Mithören ist noch ein Versuch und erkennt das Tempo, nicht die „1“.</small></p></div>
 </div>
 </div>
@@ -111,7 +111,7 @@ html[lang=en] [data-l=de],html[lang=de] [data-l=en]{display:none!important}
 <h2>Download</h2>
 <h3 data-l="en">1. App</h3>
 <h3 data-l="de">1. App</h3>
-<p><a class="btn" href="https://github.com/Ralfsmart/SetDance-Download/releases/latest/download/SetDance.apk"><span data-l="en">Download APK (version 0.11)</span><span data-l="de">APK herunterladen (Version 0.11)</span></a></p>
+<p><a class="btn" href="https://github.com/Ralfsmart/SetDance-Download/releases/latest/download/SetDance.apk"><span data-l="en">Download APK (version 0.19)</span><span data-l="de">APK herunterladen (Version 0.19)</span></a></p>
 <p data-l="en"><small>Android 8 or newer. Allow “install from this source” when asked; you may see a warning because the app does not come from the Play Store.</small></p>
 <p data-l="de"><small>Android ab Version 8. Beim Installieren die „Installation aus dieser Quelle“ erlauben; eine Warnung ist möglich, weil die App nicht aus dem Play Store kommt.</small></p>
 <div data-l="en">
@@ -124,6 +124,7 @@ html[lang=en] [data-l=de],html[lang=de] [data-l=en]{display:none!important}
 </ul>
 <details><summary>Version history</summary>
 <ul>
+<li><b>0.19</b> (14 Dec 2026): new dance view (figure arrows, text scrolls, drawing fixed at the bottom); tap a step instead of “Start”; better beat detection; the tempo is also learned from the steps you tap.</li>
 <li><b>0.11</b> (13 Dec 2026): microphone for “Listen” fixed; R and L written out; choose how much is called and read aloud; simpler cards.</li>
 <li><b>0.7</b> (13 Dec 2026): German / English for dancing, calls, built-in help, update check.</li>
 <li><b>0.5</b> (13 Dec 2026): first public version.</li>
@@ -140,6 +141,7 @@ html[lang=en] [data-l=de],html[lang=de] [data-l=en]{display:none!important}
 </ul>
 <details><summary>Versionsverlauf</summary>
 <ul>
+<li><b>0.19</b> (14.12.2026): neue Tanzansicht (Pfeile für die Figur, nur der Text rollt, Zeichnung fest unten); Schritt antippen statt „Start“; bessere Takterkennung; das Tempo wird auch aus den angetippten Schritten gelernt.</li>
 <li><b>0.11</b> (13.12.2026): Mikrofon zum Mithören geht jetzt; R und L ausgeschrieben; Umfang von Ansage und Vorlesen wählbar; Karten vereinfacht.</li>
 <li><b>0.7</b> (13.12.2026): Deutsch / Englisch beim Tanzen, Ansage, eingebaute Hilfe, Update-Suche.</li>
 <li><b>0.5</b> (13.12.2026): erste öffentliche Version.</li>
@@ -168,5 +170,5 @@ html[lang=en] [data-l=de],html[lang=de] [data-l=en]{display:none!important}
 </section>
 </main>
 <footer><span data-l="en">By</span><span data-l="de">Von</span> Ralf Schultheiß &middot; <a href="impressum.html"><span data-l="en">Legal notice</span><span data-l="de">Impressum</span></a> &middot; <a href="datenschutz.html"><span data-l="en">Privacy</span><span data-l="de">Datenschutz</span></a></footer>
-<script src="sprache.js?v=12"></script>
+<script src="sprache.js?v=19"></script>
 </body></html>

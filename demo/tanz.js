@@ -118,6 +118,18 @@
     return neu && rest ? neu + ': ' + rest : neu || rest;
   }
 
-  const api = { ansage, blank, anfang, figur, schrittIn, hatSchritte, takteAm, quelle, quelleKurz };
+  // Tempo aus zwei angetippten Schritten: Die Takte dazwischen sind bekannt, die Zeit wurde gemessen.
+  // anker/tipp = { t: Sekunden, takt }, beat = bisheriges Tempo (Sekunden je Takt), geraten = nur angenommen.
+  // Ergibt { beat, anker }; beat ist null, wenn sich daraus nichts Glaubwürdiges rechnen lässt.
+  function tempoAusTipps(anker, tipp, beat, geraten) {
+    const takte = anker ? tipp.takt - anker.takt : 0;
+    if (takte <= 0) return { beat: null, anker: tipp }; // erster Tipp, derselbe Schritt oder zurück
+    if (takte < 8) return { beat: null, anker }; // zu kurz zum Rechnen, die längere Strecke behalten
+    const neu = (tipp.t - anker.t) / takte;
+    const passt = geraten || !beat ? neu >= 0.75 && neu <= 1.65 : Math.abs(neu / beat - 1) <= 0.15;
+    return { beat: passt ? neu : null, anker: tipp };
+  }
+
+  const api = { tempoAusTipps, ansage, blank, anfang, figur, schrittIn, hatSchritte, takteAm, quelle, quelleKurz };
   if (typeof module !== 'undefined') module.exports = api; else global.Tanz = api;
 })(this);
