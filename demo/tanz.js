@@ -130,6 +130,9 @@
     return { beat: passt ? neu : null, anker: tipp };
   }
 
-  const api = { tempoAusTipps, ansage, blank, anfang, figur, schrittIn, hatSchritte, takteAm, quelle, quelleKurz };
+  // Gilt das laufende Tempo als vom Tänzer bestätigt? Nur, solange es nahe am getippten liegt.
+  const bestaetigt = (getippt, beat) => getippt > 0 && beat > 0 && Math.abs(beat / getippt - 1) <= 0.08;
+
+  const api = { bestaetigt, tempoAusTipps, ansage, blank, anfang, figur, schrittIn, hatSchritte, takteAm, quelle, quelleKurz };
   if (typeof module !== 'undefined') module.exports = api; else global.Tanz = api;
 })(this);

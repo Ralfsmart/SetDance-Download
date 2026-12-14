@@ -5,7 +5,12 @@
   const Tanz = global.Tanz;
   const MERKER = 'sd.tempo';
   let laufend = null; // Aufräumen der offenen Ansicht
-  const getippt = new Set(); // Rhythmen, deren Tempo der Tänzer in dieser Sitzung selbst getippt hat
+  // Vom Tänzer selbst getippte Tempos je Rhythmus, auch über einen Neustart hinweg.
+  const GETIPPT = 'sd.getippt';
+  const getippt = () => { try { return JSON.parse(localStorage.getItem(GETIPPT)) || {}; } catch (e) { return {}; } };
+  const merkeTipp = (rhythmus, beat) => {
+    try { localStorage.setItem(GETIPPT, JSON.stringify({ ...getippt(), [rhythmus]: beat })); } catch (e) { /* nur Komfort */ }
+  };
 
   const gemerkt = () => { try { return JSON.parse(localStorage.getItem(MERKER)) || {}; } catch (e) { return {}; } };
   const merke = (rhythmus, beat) => {
@@ -196,7 +201,7 @@
         function regle(t) {
           if (!mikro || !laeuft || ref === null || !beat || t - zuletztRegel < 0.5) return;
           zuletztRegel = t;
-          if (geraten) mikro.tracker.ohneTempo(); else mikro.tracker.mitTempo(getippt.has(fig.rhythmus));
+          if (geraten) mikro.tracker.ohneTempo(); else mikro.tracker.mitTempo(Tanz.bestaetigt(getippt()[fig.rhythmus], beat));
           const e = mikro.tracker.schritt(t, ref, beat, fig.rhythmus);
           if (!e) { meldeMikro('hoert'); return; }
           if (e.schwach) { meldeMikro('schwach'); return; }
@@ -226,7 +231,7 @@
           if (tipps.length < 5) { melde('tipp', tipps.length); return; }
           beat = (tipps[4] - tipps[0]) / 4; geraten = false; ref = tipps[0]; tipps = []; aktiv = -1; angesagt = -1;
           anker = { t: ref, takt: 1 };
-          getippt.add(fig.rhythmus);
+          merkeTipp(fig.rhythmus, beat);
           merke(fig.rhythmus, beat); melde(); los();
         }
         // Schritt auf der „1“ antippen: Er beginnt jetzt.
@@ -234,7 +239,7 @@
           tipps = []; angesagt = -1; still();
           const t = jetzt(), lern = Tanz.tempoAusTipps(anker, { t, takt }, beat, geraten);
           anker = lern.anker;
-          if (lern.beat) { beat = lern.beat; geraten = false; getippt.add(fig.rhythmus); merke(fig.rhythmus, beat); }
+          if (lern.beat) { beat = lern.beat; geraten = false; merkeTipp(fig.rhythmus, beat); merke(fig.rhythmus, beat); }
           // Ohne bekanntes Tempo läuft es mit angenommenem Tempo los.
           if (!beat) { beat = 1.0; geraten = true; }
           melde(lern.beat ? 'gelernt' : geraten ? (mikro ? 'tempoMikro' : 'geschaetzt') : null);

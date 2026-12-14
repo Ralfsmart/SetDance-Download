@@ -159,6 +159,7 @@ body.tanzt main > .tanz-text { position: relative; flex: 1 1 0; min-height: 90px
 .tanz-kasten { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 12px; padding: 6px 10px; margin: 6px 4px; }
 .tanz-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
 .tanz-knoepfe .btn { flex: 1 1 40%; margin: 0; padding: 10px; }
+.hilfe-bild { display: block; width: 100%; max-width: 280px; margin: 10px auto; border: 1px solid var(--line); border-radius: 12px; }
 .tanz-sprache { margin-bottom: 8px; }
 .tanz-quelle { margin: 16px 2px; overflow-wrap: anywhere; }
 .tanz-kopf { font-weight: bold; margin: 12px 0 4px; }
