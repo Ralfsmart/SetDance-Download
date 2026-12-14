@@ -1,8 +1,8 @@
 {
   "app": {
-    "version": "0.19",
+    "version": "0.21",
     "datei": "SetDance.apk",
     "url": "https://github.com/Ralfsmart/SetDance-Download/releases/latest/download/SetDance.apk",
-    "aenderungen": "Neue Tanzansicht. Schritt antippen statt Start. Bessere Takterkennung, Tempo wird auch aus angetippten Schritten gelernt."
+    "aenderungen": "Hilfe mit Bildern und Erklärung zum 5-mal-Tippen. Das getippte Tempo bleibt gespeichert."
   }
 }
