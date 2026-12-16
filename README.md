@@ -12,12 +12,12 @@ und werden mit Erlaubnis verwendet. Study Notes Copyright © William Lynch 2007.
 Die Zeichnungen sind nicht Teil der Originalbeschreibungen.
 
 ## App
-**[SetDance.apk herunterladen](https://github.com/Ralfsmart/SetDance-Download/releases/latest/download/SetDance.apk)** (Version 0.21)
+**[SetDance.apk herunterladen](https://github.com/Ralfsmart/SetDance-Download/releases/latest/download/SetDance.apk)** (Version 0.31)
 
 Auf dem Handy öffnen und die Installation aus dieser Quelle erlauben.
 
 ## Tänze
-Paket herunterladen und in der App laden (die ZIP-Datei nicht entpacken).
+Paket herunterladen und in der App laden (die ZIP-Datei nicht entpacken). Alle weiteren Tänze stehen auf der [Download-Seite](https://ralfsmart.github.io/SetDance-Download/#download).
 
 | Paket | Original |
 |---|---|
@@ -27,3 +27,6 @@ Paket herunterladen und in der App laden (die ZIP-Datei nicht entpacken).
 | [Hurry the Jug](https://github.com/Ralfsmart/SetDance-Download/raw/main/pakete/Hurry%20the%20Jug.zip) | [setdanceteacher.ie](https://setdanceteacher.ie/HURRYJUG.HTM) |
 
 Die App und die Zeichnungen sind noch in der Erprobung. Bei Unterschieden gilt die Originalbeschreibung.
+
+**Hinweis:** Ich habe nicht alle Tänze selbst getanzt, und nicht alle Schritte und Zeichnungen sind geprüft. Es können Fehler darin sein.
+[Gebt mir gern Bescheid](https://ralfsmart.github.io/SetDance-Download/impressum.html), damit es korrigiert werden kann.

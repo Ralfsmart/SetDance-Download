@@ -16,6 +16,7 @@ header{background:var(--head);color:#fff;text-align:center;padding:28px 16px 24p
 header img{width:112px;height:112px;border-radius:24px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 header h1{margin:14px 0 4px;font-size:2.2rem}header p{margin:0;font-size:1.15rem;color:#e8dcc4}
 main{max-width:1040px;margin:0 auto;padding:24px 16px}main.schmal{max-width:720px}
+.hinweis{border-left:4px solid var(--accent);padding:6px 12px}
 a{color:var(--accent)}h2{font-size:1.3rem;margin:0 0 .5rem;color:var(--accent)}p{margin:.4rem 0}li{margin:.3rem 0}small{color:var(--muted)}
 .hero{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start}
 .bilder{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -33,6 +34,14 @@ html[lang=en] [data-l=de],html[lang=de] [data-l=en]{display:none!important}
 .demo{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:start}
 .demo iframe{width:100%;height:860px;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.2)}
 @media (max-width:760px){.demo{grid-template-columns:1fr}}
+details.gruppe{margin:.7rem 0;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+details.gruppe>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:600;color:var(--accent);border-radius:10px}
+details.gruppe>summary::-webkit-details-marker{display:none}
+details.gruppe>summary::before{content:"▸";display:inline-block;font-size:1.1rem;transition:transform .15s}
+details.gruppe[open]>summary::before{transform:rotate(90deg)}
+details.gruppe>summary small{margin-left:auto;font-weight:400}
+details.gruppe h4{margin:.8rem 14px .1rem;font-size:.85rem;letter-spacing:.04em;color:var(--muted)}
+details.gruppe ul.pk{margin:0 14px 10px}
 </style></head><body>
 <header>
 <div class="sprachwahl" role="group" aria-label="Language"><button type="button" data-set="en">EN</button><button type="button" data-set="de">DE</button></div>
@@ -49,7 +58,7 @@ html[lang=en] [data-l=de],html[lang=de] [data-l=en]{display:none!important}
 <h2>What the app does</h2>
 <ul>
 <li><b>Dance along:</b> the step you are on is highlighted in time with the music.</li>
-<li><b>Drawings:</b> a top view of the set and the dance hold, changing with the bars.</li>
+<li><b>Drawings:</b> while reading a figure, a top view of the set and the dance hold.</li>
 <li><b>Tempo:</b> tap five times on the “1”, or let it “listen” through the microphone (still experimental).</li>
 <li><b>English or German</b> for the dancing screens and instructions. Other menus are in German.</li>
 <li><b>Calls:</b> the next step is read aloud shortly before it starts (can be switched off).</li>
@@ -61,7 +70,7 @@ html[lang=en] [data-l=de],html[lang=de] [data-l=en]{display:none!important}
 <h2>Das kann die App</h2>
 <ul>
 <li><b>Mittanzen:</b> Der Erklärschritt, der gerade dran ist, wird im Takt markiert.</li>
-<li><b>Zeichnungen:</b> Draufsicht auf das Set und die Tanzhaltung, sie wechseln mit den Takten.</li>
+<li><b>Zeichnungen:</b> beim Lesen einer Figur die Draufsicht auf das Set und die Tanzhaltung.</li>
 <li><b>Tempo:</b> fünfmal auf die „1“ tippen, oder „Mithören“ über das Mikrofon (noch ein Versuch).</li>
 <li><b>Deutsch und Englisch</b> für den Tanzbereich umschaltbar.</li>
 <li><b>Ansage:</b> Der nächste Schritt wird kurz vorher vorgelesen (abschaltbar).</li>
@@ -111,7 +120,7 @@ html[lang=en] [data-l=de],html[lang=de] [data-l=en]{display:none!important}
 <h2>Download</h2>
 <h3 data-l="en">1. App</h3>
 <h3 data-l="de">1. App</h3>
-<p><a class="btn" href="https://github.com/Ralfsmart/SetDance-Download/releases/latest/download/SetDance.apk"><span data-l="en">Download APK (version 0.21)</span><span data-l="de">APK herunterladen (Version 0.21)</span></a></p>
+<p><a class="btn" href="https://github.com/Ralfsmart/SetDance-Download/releases/latest/download/SetDance.apk"><span data-l="en">Download APK (version 0.31)</span><span data-l="de">APK herunterladen (Version 0.31)</span></a></p>
 <p data-l="en"><small>Android 8 or newer. Allow “install from this source” when asked; you may see a warning because the app does not come from the Play Store.</small></p>
 <p data-l="de"><small>Android ab Version 8. Beim Installieren die „Installation aus dieser Quelle“ erlauben; eine Warnung ist möglich, weil die App nicht aus dem Play Store kommt.</small></p>
 <div data-l="en">
@@ -124,6 +133,7 @@ html[lang=en] [data-l=de],html[lang=de] [data-l=en]{display:none!important}
 </ul>
 <details><summary>Version history</summary>
 <ul>
+<li><b>0.31</b> (16 Dec 2026): room for many more dances; drawings are now shown while reading, not while dancing; new reading view; choose separately what is called and read aloud; side couples’ figures are repeated in all dances.</li>
 <li><b>0.21</b> (14 Dec 2026): help with screenshots and why to tap five times; your tapped tempo is remembered.</li>
 <li><b>0.19</b> (14 Dec 2026): new dance view (figure arrows, text scrolls, drawing fixed at the bottom); tap a step instead of “Start”; better beat detection; the tempo is also learned from the steps you tap.</li>
 <li><b>0.11</b> (13 Dec 2026): microphone for “Listen” fixed; R and L written out; choose how much is called and read aloud; simpler cards.</li>
@@ -142,6 +152,7 @@ html[lang=en] [data-l=de],html[lang=de] [data-l=en]{display:none!important}
 </ul>
 <details><summary>Versionsverlauf</summary>
 <ul>
+<li><b>0.31</b> (16.12.2026): Platz für viel mehr Tänze; die Zeichnungen stehen jetzt beim Lesen, nicht beim Tanzen; neue Leseansicht; Umfang von Ansage und Vorlesen getrennt wählbar; die Figuren der Side-Paare werden in allen Tänzen wiederholt.</li>
 <li><b>0.21</b> (14.12.2026): Hilfe mit Bildern und Erklärung zum 5-mal-Tippen; dein getipptes Tempo bleibt gespeichert.</li>
 <li><b>0.19</b> (14.12.2026): neue Tanzansicht (Pfeile für die Figur, nur der Text rollt, Zeichnung fest unten); Schritt antippen statt „Start“; bessere Takterkennung; das Tempo wird auch aus den angetippten Schritten gelernt.</li>
 <li><b>0.11</b> (13.12.2026): Mikrofon zum Mithören geht jetzt; R und L ausgeschrieben; Umfang von Ansage und Vorlesen wählbar; Karten vereinfacht.</li>
@@ -154,12 +165,100 @@ html[lang=en] [data-l=de],html[lang=de] [data-l=en]{display:none!important}
 <h3 data-l="de">2. Tänze</h3>
 <p data-l="en">Download the ZIP file (do not unpack it). In the app choose the gear icon (settings), “Hinzufügen” (add), “Paket installieren” (install package).</p>
 <p data-l="de">ZIP-Datei herunterladen (nicht entpacken) und in der App unter Zahnrad (Einstellungen), Hinzufügen, Paket installieren wählen.</p>
+<p data-l="en" class="hinweis"><b>Please note:</b> I have not danced all of these dances myself, and not all steps and drawings have been checked. They may contain mistakes. <a href="impressum.html">Please let me know</a>, so it can be corrected.</p>
+<p data-l="de" class="hinweis"><b>Hinweis:</b> Ich habe nicht alle Tänze selbst getanzt, und nicht alle Schritte und Zeichnungen sind geprüft. Es können Fehler darin sein. <a href="impressum.html">Gebt mir gern Bescheid</a>, damit es korrigiert werden kann.</p>
+<!-- tanzliste -->
+<details class="gruppe" open><summary><span data-l="en">Hand-drawn pictures</span><span data-l="de">Mit handgemachten Zeichnungen</span><small>4</small></summary>
 <ul class="pk">
 <li><span><a href="pakete/Ballyvourney%20Jig%20Set.zip" download="Ballyvourney Jig Set.zip"><b>Ballyvourney Jig Set</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/ballyvourneyj.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
 <li><span><a href="pakete/Caledonian%20Set.zip" download="Caledonian Set.zip"><b>Caledonian Set</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/caledonian.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
 <li><span><a href="pakete/Connemara%20Reel%20Set.zip" download="Connemara Reel Set.zip"><b>Connemara Reel Set</b></a> <small>4 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/CONNR.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
 <li><span><a href="pakete/Hurry%20the%20Jug.zip" download="Hurry the Jug.zip"><b>Hurry the Jug</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/HURRYJUG.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+</ul></details>
+<details class="gruppe"><summary><span data-l="en">More dances (drawings generated automatically)</span><span data-l="de">Weitere Tänze (Zeichnungen automatisch erzeugt)</span><small>63</small></summary>
+<h4>A–B</h4>
+<ul class="pk">
+<li><span><a href="pakete/Aran%20Set.zip" download="Aran Set.zip"><b>Aran Set</b></a> <small>3 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/ARAN.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Ardgroom%20-%20Beara%20Polka%20Set.zip" download="Ardgroom - Beara Polka Set.zip"><b>Ardgroom - Beara Polka Set</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/ARDGROOM.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Armagh%20Set.zip" download="Armagh Set.zip"><b>Armagh Set</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/ARMAGH.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Auban%20Set.zip" download="Auban Set.zip"><b>Auban Set</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/AUBAN.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Ballinascarty%20Halfset.zip" download="Ballinascarty Halfset.zip"><b>Ballinascarty Halfset</b></a> <small>3 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/ballinascarty.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Ballingeary%20Jig%20Set.zip" download="Ballingeary Jig Set.zip"><b>Ballingeary Jig Set</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/ballingeary.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Ballycastle%20Set.zip" download="Ballycastle Set.zip"><b>Ballycastle Set</b></a> <small>3 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/Ballycastle.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Ballycommon%20Set.zip" download="Ballycommon Set.zip"><b>Ballycommon Set</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/ballycommon.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Ballyvourney%20Reel%20Set.zip" download="Ballyvourney Reel Set.zip"><b>Ballyvourney Reel Set</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/ballyvourneyr.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Black%20Valley%20-%20Kenmare%20Square%20Jig.zip" download="Black Valley - Kenmare Square Jig.zip"><b>Black Valley - Kenmare Square Jig</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/blackvalley.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Borlin%20Jenny%20Reel%20Set.zip" download="Borlin Jenny Reel Set.zip"><b>Borlin Jenny Reel Set</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/borlinjenny.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Borlin%20Valley%20Polkaset.zip" download="Borlin Valley Polkaset.zip"><b>Borlin Valley Polkaset</b></a> <small>7 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/BORLIN.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
 </ul>
+<h4>C–D</h4>
+<ul class="pk">
+<li><span><a href="pakete/Caledonian%20Set%20-%20Round%20the%20House.zip" download="Caledonian Set - Round the House.zip"><b>Caledonian Set - Round the House</b></a> <small>4 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/caledonianrth.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Camden%20Hornpipe%20Set.zip" download="Camden Hornpipe Set.zip"><b>Camden Hornpipe Set</b></a> <small>4 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/CAMDEN.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Castle-cashel%20Set.zip" download="Castle-cashel Set.zip"><b>Castle-cashel Set</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/CASTLE.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Cavan%20Reel%20Set.zip" download="Cavan Reel Set.zip"><b>Cavan Reel Set</b></a> <small>2 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/CAVAN.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Clare%20Lancers.zip" download="Clare Lancers.zip"><b>Clare Lancers</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/clarelanc.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Clare%20Myserks.zip" download="Clare Myserks.zip"><b>Clare Myserks</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/CLAREMYS.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Clare%20Orange%20and%20Green%20Set.zip" download="Clare Orange and Green Set.zip"><b>Clare Orange and Green Set</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/CLAREOG.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Clare%20Plain%20Set.zip" download="Clare Plain Set.zip"><b>Clare Plain Set</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/CLAREP.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Cloonadiveen%20Lancers.zip" download="Cloonadiveen Lancers.zip"><b>Cloonadiveen Lancers</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/cloonadiveen.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Corofin%20Plain%20Set.zip" download="Corofin Plain Set.zip"><b>Corofin Plain Set</b></a> <small>7 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/COROFIN.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Derradda%20Set.zip" download="Derradda Set.zip"><b>Derradda Set</b></a> <small>3 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/DERRADA.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Derry%20Colmcille%20Set.zip" download="Derry Colmcille Set.zip"><b>Derry Colmcille Set</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/dcholmcille.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Down%20Caledonian%20Set.zip" download="Down Caledonian Set.zip"><b>Down Caledonian Set</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/DOWNCAL.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Down%20Lancer%20Set.zip" download="Down Lancer Set.zip"><b>Down Lancer Set</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/DOWNLANC.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Down%20Quadrilles.zip" download="Down Quadrilles.zip"><b>Down Quadrilles</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/DOWNQUAD.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Durrow%20Threshing%20Set.zip" download="Durrow Threshing Set.zip"><b>Durrow Threshing Set</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/DURROW.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+</ul>
+<h4>E–J</h4>
+<ul class="pk">
+<li><span><a href="pakete/East%20Galway%20Reel%20Set.zip" download="East Galway Reel Set.zip"><b>East Galway Reel Set</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/EGALWAY.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Fermanagh%20Quadrilles.zip" download="Fermanagh Quadrilles.zip"><b>Fermanagh Quadrilles</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/FERMQUAD.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Fermanagh%20Set.zip" download="Fermanagh Set.zip"><b>Fermanagh Set</b></a> <small>4 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/fermanagh.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Foraer%20a%20Neaintin%20Set.zip" download="Foraer a Neaintin Set.zip"><b>Foraer a Neaintin Set</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/CONNJIG.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Glencar%20Polka%20Set.zip" download="Glencar Polka Set.zip"><b>Glencar Polka Set</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/GLENCAR.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Glencorrib%20Set.zip" download="Glencorrib Set.zip"><b>Glencorrib Set</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/glencorrib.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Glencree%20Set.zip" download="Glencree Set.zip"><b>Glencree Set</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/GLENCREE.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Hungerford%20Jig%20Set.zip" download="Hungerford Jig Set.zip"><b>Hungerford Jig Set</b></a> <small>3 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/hungerford.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Inis%20Meain%20Set.zip" download="Inis Meain Set.zip"><b>Inis Meain Set</b></a> <small>2 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/inismeain.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Inis%20Oirr%20Set.zip" download="Inis Oirr Set.zip"><b>Inis Oirr Set</b></a> <small>4 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/INISOIRR.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Jenny%20Lind%20Set.zip" download="Jenny Lind Set.zip"><b>Jenny Lind Set</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/jennylind.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+</ul>
+<h4>K–L</h4>
+<ul class="pk">
+<li><span><a href="pakete/Kenmare%20Polka%20Set.zip" download="Kenmare Polka Set.zip"><b>Kenmare Polka Set</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/KENMARE.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Kildownet%20Half-%20Set.zip" download="Kildownet Half- Set.zip"><b>Kildownet Half- Set</b></a> <small>3 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/kildownet.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Kilfenora%20Set.zip" download="Kilfenora Set.zip"><b>Kilfenora Set</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/kilfenora.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Killenaule%20Lancer%20Set.zip" download="Killenaule Lancer Set.zip"><b>Killenaule Lancer Set</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/killenaulelanc.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Killyon%20Set.zip" download="Killyon Set.zip"><b>Killyon Set</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/KILLYON.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Kilmanagh%20Lancer%20Set.zip" download="Kilmanagh Lancer Set.zip"><b>Kilmanagh Lancer Set</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/kilmanaghlanc.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Labasheeda%20Reel%20Set.zip" download="Labasheeda Reel Set.zip"><b>Labasheeda Reel Set</b></a> <small>7 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/labasheeda.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Leitrim%20Jig%20Set.zip" download="Leitrim Jig Set.zip"><b>Leitrim Jig Set</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/LEITRIM.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Limerick%20Orange%20and%20Green%20Set.zip" download="Limerick Orange and Green Set.zip"><b>Limerick Orange and Green Set</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/limerickog.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+</ul>
+<h4>M–R</h4>
+<ul class="pk">
+<li><span><a href="pakete/Melleray%20Lancers.zip" download="Melleray Lancers.zip"><b>Melleray Lancers</b></a> <small>7 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/melleraylanc.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Monaghan%20Set.zip" download="Monaghan Set.zip"><b>Monaghan Set</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/MONAGHAN.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Newmarket%20Mezerts.zip" download="Newmarket Mezerts.zip"><b>Newmarket Mezerts</b></a> <small>6 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/newmarketmez.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Newport%20Set.zip" download="Newport Set.zip"><b>Newport Set</b></a> <small>3 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/NEWPORT.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/North%20Kerry%20%28ballybunion%29%20Polka%20Set.zip" download="North Kerry (ballybunion) Polka Set.zip"><b>North Kerry (ballybunion) Polka Set</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/NKERRY.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Paris%20Set.zip" download="Paris Set.zip"><b>Paris Set</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/PARIS.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Polka%20Plain%20Set.zip" download="Polka Plain Set.zip"><b>Polka Plain Set</b></a> <small>7 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/POLPLAIN.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Portmagee%20Miserk.zip" download="Portmagee Miserk.zip"><b>Portmagee Miserk</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/portmageemiz.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Roscommon%20Lancers.zip" download="Roscommon Lancers.zip"><b>Roscommon Lancers</b></a> <small>9 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/roscommonlanc.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Rosscahill%20%28west%20Galway%29%20Set.zip" download="Rosscahill (west Galway) Set.zip"><b>Rosscahill (west Galway) Set</b></a> <small>3 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/rosscahill.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+</ul>
+<h4>S–Z</h4>
+<ul class="pk">
+<li><span><a href="pakete/Skibbereen%20Set.zip" download="Skibbereen Set.zip"><b>Skibbereen Set</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/skibbereen.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Sliabh%20Gcua%20Set.zip" download="Sliabh Gcua Set.zip"><b>Sliabh Gcua Set</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/sliabhgcua%201.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Tory%20Island%20Lancer%20Set.zip" download="Tory Island Lancer Set.zip"><b>Tory Island Lancer Set</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/toryisland.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Tournafulla%20Set.zip" download="Tournafulla Set.zip"><b>Tournafulla Set</b></a> <small>5 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/tournafulla.htm"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+<li><span><a href="pakete/Victoria%20Set.zip" download="Victoria Set.zip"><b>Victoria Set</b></a> <small>7 <span data-l="en">figures</span><span data-l="de">Figuren</span></small></span><a href="https://setdanceteacher.ie/VICTORIA.HTM"><span data-l="en">Original description</span><span data-l="de">Originalbeschreibung</span></a></li>
+</ul>
+</details>
+<!-- /tanzliste -->
 </section>
 
 <section class="box" id="quelle">

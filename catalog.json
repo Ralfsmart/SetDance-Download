@@ -1,8 +1,8 @@
 {
   "app": {
-    "version": "0.21",
+    "version": "0.31",
     "datei": "SetDance.apk",
     "url": "https://github.com/Ralfsmart/SetDance-Download/releases/latest/download/SetDance.apk",
-    "aenderungen": "Hilfe mit Bildern und Erklärung zum 5-mal-Tippen. Das getippte Tempo bleibt gespeichert."
+    "aenderungen": "Platz für viel mehr Tänze. Zeichnungen beim Lesen, neue Leseansicht."
   }
 }
