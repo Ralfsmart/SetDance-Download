@@ -4,7 +4,7 @@ Android app for Irish set dancing. Download page with live demo (English / Germa
 
 **Download-Seite: https://ralfsmart.github.io/SetDance-Download/**
 
-Android-App, die beim Irish Set Dancing im Takt der Musik den Erklärschritt markiert und dazu Zeichnungen zeigt.
+Android-App zum Lernen und Mittanzen beim Irish Set Dancing: Figuren mit Zeichnungen lesen oder vorlesen lassen; beim Tanzen wird der Erklärschritt im Takt der Musik markiert.
 
 ## Herkunft der Tanzbeschreibungen
 Die Tanzbeschreibungen stammen von **Joe O'Hara**, [setdanceteacher.ie](https://setdanceteacher.ie),
