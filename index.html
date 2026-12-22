@@ -42,6 +42,7 @@ details.gruppe[open]>summary::before{transform:rotate(90deg)}
 details.gruppe>summary small{margin-left:auto;font-weight:400}
 details.gruppe h4{margin:.8rem 14px .1rem;font-size:.85rem;letter-spacing:.04em;color:var(--muted)}
 details.gruppe ul.pk{margin:0 14px 10px}
+details.anleitung{margin:.6rem 0}details.anleitung>summary{cursor:pointer;font-weight:600;color:var(--accent)}
 </style></head><body>
 <header>
 <div class="sprachwahl" role="group" aria-label="Language"><button type="button" data-set="en">EN</button><button type="button" data-set="de">DE</button></div>
@@ -131,6 +132,26 @@ details.gruppe ul.pk{margin:0 14px 10px}
 <p><a class="btn" href="https://github.com/Ralfsmart/SetDance-Download/releases/latest/download/SetDance.apk"><span data-l="en">Download APK (version 0.31)</span><span data-l="de">APK herunterladen (Version 0.31)</span></a></p>
 <p data-l="en"><small>Android 8 or newer. Allow “install from this source” when asked; you may see a warning because the app does not come from the Play Store.</small></p>
 <p data-l="de"><small>Android ab Version 8. Beim Installieren die „Installation aus dieser Quelle“ erlauben; eine Warnung ist möglich, weil die App nicht aus dem Play Store kommt.</small></p>
+<details class="anleitung"><summary><span data-l="en">How to install the app</span><span data-l="de">So installierst du die App</span></summary>
+<div data-l="en">
+<ol>
+<li>Tap “Download APK”. The file goes to the “Downloads” folder on your phone.</li>
+<li>Open the file, for example from the download notification or the Files app.</li>
+<li>Android may ask whether your browser may install apps. Allow it for this installation. A warning may appear because the app does not come from the Play Store.</li>
+<li>Tap “Install”, then “Open”.</li>
+</ol>
+<small>The wording depends on your phone and Android version. Install an update with the same file; your data is kept.</small>
+</div>
+<div data-l="de">
+<ol>
+<li>Auf „APK herunterladen“ tippen. Die Datei landet im Ordner „Downloads“ deines Handys.</li>
+<li>Die Datei öffnen, zum Beispiel über die Benachrichtigung nach dem Download oder die Dateien-App.</li>
+<li>Android fragt eventuell, ob dein Browser Apps installieren darf. Erlaube es für diese Installation. Es kann eine Warnung erscheinen, weil die App nicht aus dem Play Store kommt.</li>
+<li>Auf „Installieren“ und danach auf „Öffnen“ tippen.</li>
+</ol>
+<small>Die Bezeichnungen hängen von Handy und Android-Version ab. Ein Update installierst du mit derselben Datei, deine Daten bleiben erhalten.</small>
+</div>
+</details>
 <div data-l="en">
 <p><b>Installing outside the Play Store:</b> the app is offered directly here, so Android treats it as coming from an unknown source. What it uses permissions for:</p>
 <ul>
@@ -139,16 +160,6 @@ details.gruppe ul.pk{margin:0 14px 10px}
 <li><b>Playback in the background and keeping the phone awake:</b> so reading aloud continues with the screen off.</li>
 <li><b>Audio settings:</b> needed for the microphone to work inside the app.</li>
 </ul>
-<details><summary>Version history</summary>
-<ul>
-<li><b>0.31</b> (16 Dec 2026): room for many more dances; drawings are now shown while reading, not while dancing; new reading view; choose separately what is called and read aloud; side couples’ figures are repeated in all dances.</li>
-<li><b>0.21</b> (14 Dec 2026): help with screenshots and why to tap five times; your tapped tempo is remembered.</li>
-<li><b>0.19</b> (14 Dec 2026): new dance view (figure arrows, text scrolls, drawing fixed at the bottom); tap a step instead of “Start”; better beat detection; the tempo is also learned from the steps you tap.</li>
-<li><b>0.11</b> (13 Dec 2026): microphone for “Listen” fixed; R and L written out; choose how much is called and read aloud; simpler cards.</li>
-<li><b>0.7</b> (13 Dec 2026): German / English for dancing, calls, built-in help, update check.</li>
-<li><b>0.5</b> (13 Dec 2026): first public version.</li>
-</ul>
-</details>
 </div>
 <div data-l="de">
 <p><b>Installation ohne Play Store:</b> Die App wird direkt hier angeboten, Android behandelt sie deshalb als unbekannte Quelle. Dafür braucht sie Berechtigungen:</p>
@@ -158,7 +169,19 @@ details.gruppe ul.pk{margin:0 14px 10px}
 <li><b>Wiedergabe im Hintergrund und Wachhalten:</b> damit das Vorlesen bei ausgeschaltetem Bildschirm weiterläuft.</li>
 <li><b>Audio-Einstellungen:</b> nötig, damit das Mikrofon in der App funktioniert.</li>
 </ul>
-<details><summary>Versionsverlauf</summary>
+</div>
+<details><summary><span data-l="en">Version history</span><span data-l="de">Versionsverlauf</span></summary>
+<div data-l="en">
+<ul>
+<li><b>0.31</b> (16 Dec 2026): room for many more dances; drawings are now shown while reading, not while dancing; new reading view; choose separately what is called and read aloud; side couples’ figures are repeated in all dances.</li>
+<li><b>0.21</b> (14 Dec 2026): help with screenshots and why to tap five times; your tapped tempo is remembered.</li>
+<li><b>0.19</b> (14 Dec 2026): new dance view (figure arrows, text scrolls, drawing fixed at the bottom); tap a step instead of “Start”; better beat detection; the tempo is also learned from the steps you tap.</li>
+<li><b>0.11</b> (13 Dec 2026): microphone for “Listen” fixed; R and L written out; choose how much is called and read aloud; simpler cards.</li>
+<li><b>0.7</b> (13 Dec 2026): German / English for dancing, calls, built-in help, update check.</li>
+<li><b>0.5</b> (13 Dec 2026): first public version.</li>
+</ul>
+</div>
+<div data-l="de">
 <ul>
 <li><b>0.31</b> (16.12.2026): Platz für viel mehr Tänze; die Zeichnungen stehen jetzt beim Lesen, nicht beim Tanzen; neue Leseansicht; Umfang von Ansage und Vorlesen getrennt wählbar; die Figuren der Side-Paare werden in allen Tänzen wiederholt.</li>
 <li><b>0.21</b> (14.12.2026): Hilfe mit Bildern und Erklärung zum 5-mal-Tippen; dein getipptes Tempo bleibt gespeichert.</li>
@@ -167,28 +190,32 @@ details.gruppe ul.pk{margin:0 14px 10px}
 <li><b>0.7</b> (13.12.2026): Deutsch / Englisch beim Tanzen, Ansage, eingebaute Hilfe, Update-Suche.</li>
 <li><b>0.5</b> (13.12.2026): erste öffentliche Version.</li>
 </ul>
-</details>
 </div>
+</details>
 <h3 data-l="en">2. Dances</h3>
 <h3 data-l="de">2. Tänze</h3>
+<details class="anleitung"><summary><span data-l="en">How to install a dance package and read it</span><span data-l="de">So installierst du ein Tanz-Paket und liest es</span></summary>
 <div data-l="en">
-<p><b>How to get a dance into the app and read it:</b></p>
 <ol>
-<li>Install the app (above).</li>
-<li>Download a dance package (ZIP) below. Do not unpack it.</li>
-<li>In the app: gear icon (settings) → “Hinzufügen” (add) → “Paket installieren” (install package), then choose the ZIP file in “Downloads”.</li>
-<li>On the start page tap “Lesen &amp; Hören” (read and listen); ▶ reads the text aloud.</li>
+<li>Download a dance package (ZIP) from the list below. Do not unpack it.</li>
+<li>In the app, tap the gear icon (settings) at the top right.</li>
+<li>Open “Hinzufügen” (add) and tap “Paket installieren” (install package).</li>
+<li>Choose the ZIP file in “Downloads”.</li>
+<li>The app shows what is in the package. Tap “Installieren” (install), then “OK”.</li>
+<li>Go back to the start page with ‹. Under “Lesen &amp; Hören” (read and listen) you can read the dance, ▶ reads it aloud. Under “Tanzen” you dance along.</li>
 </ol>
 </div>
 <div data-l="de">
-<p><b>So kommt ein Tanz in die App und du kannst ihn lesen:</b></p>
 <ol>
-<li>App installieren (oben).</li>
-<li>Unten ein Tanz-Paket (ZIP) herunterladen. Nicht entpacken.</li>
-<li>In der App: Zahnrad (Einstellungen) → „Hinzufügen“ → „Paket installieren“, dann die ZIP-Datei unter „Downloads“ wählen.</li>
-<li>Auf der Startseite „Lesen &amp; Hören“ antippen; mit ▶ wird vorgelesen.</li>
+<li>Unten in der Liste ein Tanz-Paket (ZIP) herunterladen. Nicht entpacken.</li>
+<li>In der App oben rechts auf das Zahnrad (Einstellungen) tippen.</li>
+<li>„Hinzufügen“ öffnen und „Paket installieren“ antippen.</li>
+<li>Die ZIP-Datei unter „Downloads“ wählen.</li>
+<li>Die App zeigt, was im Paket steckt. Auf „Installieren“ und dann auf „OK“ tippen.</li>
+<li>Mit ‹ zurück zur Startseite. Unter „Lesen &amp; Hören“ liest du den Tanz, ▶ liest ihn vor. Unter „Tanzen“ tanzt du mit.</li>
 </ol>
 </div>
+</details>
 <p data-l="en" class="hinweis"><b>Please note:</b> I have not danced all of these dances myself, and not all steps and drawings have been checked. They may contain mistakes. <a href="impressum.html">Please let me know</a>, so it can be corrected.</p>
 <p data-l="de" class="hinweis"><b>Hinweis:</b> Ich habe nicht alle Tänze selbst getanzt, und nicht alle Schritte und Zeichnungen sind geprüft. Es können Fehler darin sein. <a href="impressum.html">Gebt mir gern Bescheid</a>, damit es korrigiert werden kann.</p>
 <!-- tanzliste -->
