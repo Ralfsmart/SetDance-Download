@@ -26,7 +26,7 @@
   const ANSAGE = 'sd.ansage';
   // Wie viel die Ansage sagt, wählt man in den Einstellungen.
   const UMFANG = 'sd.ansage-umfang';
-  const umfang = () => { try { const w = localStorage.getItem(UMFANG); return w === 'kopf' || w === 'teil' ? w : 'alles'; } catch (e) { return 'alles'; } };
+  const umfang = () => { try { const w = localStorage.getItem(UMFANG); return w === 'kopf' || w === 'teil' || w === 'alles' ? w : 'rufe'; } catch (e) { return 'rufe'; } };
   const setzeUmfang = w => { try { localStorage.setItem(UMFANG, w); return true; } catch (e) { return false; } };
   const ansageAn = () => { try { return localStorage.getItem(ANSAGE) !== 'aus'; } catch (e) { return true; } };
 
@@ -37,8 +37,8 @@
       texteBeide: 'Erklärtexte Deutsch und Englisch', texteDe: 'Erklärtexte nur auf Deutsch', texteEn: 'Erklärtexte nur auf Englisch',
       mitgeliefert: 'Mitgeliefert', figuren: n => n + ' Figuren',
       leer: 'Noch kein Tanz geladen. Installiere ein Paket unter Einstellungen (Zahnrad) → Hinzufügen.',
-      vorige: 'Vorige Figur', naechste: 'Nächste Figur', stopp: '⏹ Stopp', tippen: 'Tippen', mithoeren: '🎤 Mithören', mithoerenAus: '🎤 Mithören aus',
-      ansageEin: '🔊 Ansage: ein', ansageAus: '🔇 Ansage: aus',
+      vorige: 'Vorige Figur', naechste: 'Nächste Figur', stopp: '⏹\nStopp', tippen: '👆\nTippen', mithoeren: '🎤\nMithören', mithoerenAus: '🎤\nHören aus',
+      ansageEin: '🔊\nAnsage ein', ansageAus: '🔇\nAnsage aus',
       takte: n => n + ' Takte', vorspiel: 'Vorspiel', ende: 'Figur beendet',
       zaehler: (a, b, c, d) => 'Takt ' + a + ' von ' + b + ' · im Schritt ' + c + ' von ' + d,
       tempo: b => b.toFixed(2).replace('.', ',') + ' s je Takt', tempoFehlt: 'Tempo noch unbekannt',
@@ -56,8 +56,8 @@
       texteBeide: 'Explanations in German and English', texteDe: 'Explanations in German only', texteEn: 'Explanations in English only',
       mitgeliefert: 'Included', figuren: n => n + ' figures',
       leer: 'No dance loaded yet. Install a package under Einstellungen (gear) → Hinzufügen.',
-      vorige: 'Previous figure', naechste: 'Next figure', stopp: '⏹ Stop', tippen: 'Tap', mithoeren: '🎤 Listen', mithoerenAus: '🎤 Stop listening',
-      ansageEin: '🔊 Calls: on', ansageAus: '🔇 Calls: off',
+      vorige: 'Previous figure', naechste: 'Next figure', stopp: '⏹\nStop', tippen: '👆\nTap', mithoeren: '🎤\nListen', mithoerenAus: '🎤\nMic off',
+      ansageEin: '🔊\nCalls on', ansageAus: '🔇\nCalls off',
       takte: n => n + ' bars', vorspiel: 'Introduction', ende: 'Figure finished',
       zaehler: (a, b, c, d) => 'Bar ' + a + ' of ' + b + ' · step bar ' + c + ' of ' + d,
       tempo: b => b.toFixed(2) + ' s per bar', tempoFehlt: 'Tempo not yet known',
@@ -86,11 +86,42 @@
 
   function stopp() { if (laufend) laufend(); laufend = null; }
 
+  // Zeichnung zu Figur und Takt, daneben die Haltung dazu.
+  // Zwei Bilder übereinander: das neue blendet ein, während das alte ausblendet.
+  function bildfeld(el, tanzbilder) {
+    const lagen = [el('img', { className: 'tanz-bild', alt: '' }), el('img', { className: 'tanz-bild', alt: '' })];
+    const wechsel = el('div', { className: 'tanz-wechsel' }, ...lagen), haltungen = el('div', { className: 'tanz-haltungen' });
+    const hinweis = el('div', { className: 'muted tanz-bildhinweis' });
+    const feld = el('div', { className: 'tanz-bilder' }, wechsel, haltungen);
+    let oben = 0, haltungJetzt = '', eintrag;
+    function zeige(figur, takt, sprache) {
+      if (!tanzbilder) return;
+      const z = tanzbilder.liste.find(x => x.figur === figur && takt >= x.ab && takt < x.ab + x.takte) || null;
+      const schluessel = z ? [z.figur, z.bild, z.haltung, z.hinweis, sprache].join() : '';
+      if (schluessel === eintrag) return;
+      eintrag = schluessel;
+      feld.style.display = z ? '' : 'none';
+      hinweis.textContent = !z || z.hinweis !== 'side' ? '' : WORTE[sprache].gleich;
+      if (!z) return;
+      const url = tanzbilder.bilder[z.bild];
+      if (lagen[oben].getAttribute('src') !== url) {
+        const alt = lagen[oben], neu = lagen[oben = 1 - oben];
+        neu.src = url;
+        neu.classList.add('da'); alt.classList.remove('da');
+      }
+      if (z.haltung.join() !== haltungJetzt) {
+        haltungJetzt = z.haltung.join();
+        haltungen.replaceChildren(...z.haltung.map(h => el('img', { src: tanzbilder.bilder[h], alt: '' })));
+      }
+    }
+    return { hinweis, feld, zeige };
+  }
+
   // buchSprache: Sprache des Haupttexts (t); u ist die Übersetzung in die jeweils andere.
   // extra: name (Tanz), quelle (Absatz mit Autor und Link), ausgabe (Sprachausgabe der App)
   function ansicht(figuren, el, button, muted, buchSprache, tanzbilder, extra) {
     let nr = 0;
-    const { name, quelle, ausgabe } = extra || {};
+    const { name, quelle, ausgabe, rufe: paketRufe } = extra || {};
     const kopfzeile = () => worte().titel + (name ? ' · ' + name : '');
     return {
       get title() { return kopfzeile(); },
@@ -114,38 +145,33 @@
         const zaehler = el('strong', {}), tempoText = el('div', { className: 'muted' });
         const hinweis = el('div', { className: 'muted' }), mikroText = el('div', { className: 'muted' });
         const liste = el('div', { className: 'tanz-liste' });
-        // Zeichnung zum laufenden Takt, daneben die Haltung dazu
-        // Zwei Bilder übereinander: das neue blendet ein, während das alte ausblendet.
-        const lagen = [el('img', { className: 'tanz-bild', alt: '' }), el('img', { className: 'tanz-bild', alt: '' })];
-        const wechsel = el('div', { className: 'tanz-wechsel' }, ...lagen), haltungen = el('div', { className: 'tanz-haltungen' });
-        let oben = 0, haltungJetzt = '';
-        const bildHinweis = el('div', { className: 'muted' });
-        const bildFeld = el('div', { className: 'tanz-bilder' }, wechsel, haltungen);
-        let bildEintrag;
-        function zeigeBild(takt) {
-          if (!tanzbilder) return;
-          const z = tanzbilder.liste.find(x => x.figur === nr + 1 && takt >= x.ab && takt < x.ab + x.takte) || null;
-          const schluessel = z ? [z.figur, z.bild, z.haltung, z.hinweis, sprache].join() : '';
-          if (schluessel === bildEintrag) return;
-          bildEintrag = schluessel;
-          bildFeld.style.display = z ? '' : 'none';
-          bildHinweis.textContent = !z || z.hinweis !== 'side' ? '' : W().gleich;
-          if (!z) return;
-          const url = tanzbilder.bilder[z.bild];
-          if (lagen[oben].getAttribute('src') !== url) {
-            const alt = lagen[oben], neu = lagen[oben = 1 - oben];
-            neu.src = url;
-            neu.classList.add('da'); alt.classList.remove('da');
-          }
-          if (z.haltung.join() !== haltungJetzt) {
-            haltungJetzt = z.haltung.join();
-            haltungen.replaceChildren(...z.haltung.map(h => el('img', { src: tanzbilder.bilder[h], alt: '' })));
-          }
-        }
+        const zeichnung = bildfeld(el, tanzbilder);
+        const bildHinweis = zeichnung.hinweis, bildFeld = zeichnung.feld;
+        const zeigeBild = takt => zeichnung.zeige(nr + 1, takt, sprache);
 
+        // „Kurze Rufe“ mit Rufskript: Liste, Zähler und Ansage gehen nach den Rufen statt nach den Absätzen.
+        let rufe = null, reihen = [];
         function zeichneListe() {
           let kopf = null;
           liste.replaceChildren();
+          aktiv = -1;
+          rufe = null;
+          // Rufe aus dem Tanzpaket haben Vorrang vor den eingebauten.
+          if (umfang() === 'rufe') rufe = Tanz.rufliste(paketRufe && paketRufe[nr], fig) || (global.Rufe ? global.Rufe.rufe(name, nr, fig) : null);
+          if (rufe) {
+            const vorspiel = rufe[0].ab - 1;
+            reihen = (vorspiel ? [{ ab: 1, takte: vorspiel }] : []).concat(rufe);
+            fig.zeilen = reihen.map(r => el('button', { type: 'button', className: 'tanz-schritt tanz-ruf', onclick: () => springe(r.ab) },
+              (r.text || W().vorspiel) + ' (' + W().takte(r.takte) + ')', r.dazu ? el('small', { className: 'tanz-dazu' }, r.dazu) : ''));
+            // Abschnittsüberschriften als Anker: antippen steigt am Anfang des Abschnitts ein.
+            fig.zeilen.forEach((z, k) => {
+              const r = reihen[k];
+              if (r.kopf) liste.append(el('button', { type: 'button', className: 'tanz-kopf tanz-anker', onclick: () => springe(r.ab) }, r.kopf));
+              liste.append(z);
+            });
+            return;
+          }
+          reihen = fig.schritte;
           fig.zeilen = fig.schritte.map(s => {
             if (s.kopf && s.kopf !== kopf) liste.append(el('div', { className: 'tanz-kopf' }, lies(s.kopf)));
             kopf = s.kopf;
@@ -156,7 +182,6 @@
             liste.append(zeile, ...s.nach.map(zusatz));
             return zeile;
           });
-          aktiv = -1;
         }
 
         function zeige() {
@@ -166,13 +191,20 @@
             if (stelle >= fig.gesamt) { stelle = fig.gesamt; halt(); }
           }
           const fertig = stelle >= fig.gesamt, takt = Math.min(stelle + 1, fig.gesamt);
-          const i = Tanz.schrittIn(fig, takt), s = fig.schritte[i], n = fig.schritte[i + 1];
+          let i = 0;
+          while (i + 1 < reihen.length && takt >= reihen[i + 1].ab) i++;
+          const s = reihen[i], n = reihen[i + 1];
           zaehler.textContent = fertig ? W().ende : W().zaehler(takt, fig.gesamt, takt - s.ab + 1, s.takte);
           const bald = !fertig && n !== undefined && n.ab - takt <= 2;
           zaehler.classList.toggle('bald', bald);
           tempoText.textContent = beat ? W().tempo(beat) : W().tempoFehlt;
+          // Ein Ruf je Bewegung, zwei Takte vorher, auf Englisch.
+          if (rufe && ansage && ausgabe && laeuft) {
+            const j = rufe.findIndex(r => r.ab >= takt && r.ab - takt <= 2);
+            if (j >= 0 && angesagt !== j) { angesagt = j; ausgabe.sprechen(rufe[j].sag, 'en', 1.15); }
+          }
           // Den nächsten Schritt kurz vorher ansagen (rund 3,5 Sekunden, mindestens 2 Takte).
-          if (ansage && ausgabe && laeuft && n && angesagt !== i + 1 && n.ab - takt <= Math.max(2, Math.ceil(3.5 / beat))) {
+          if (!rufe && ansage && ausgabe && laeuft && n && angesagt !== i + 1 && n.ab - takt <= Math.max(2, Math.ceil(3.5 / beat))) {
             angesagt = i + 1;
             const ruf = Tanz.ansage(n, s, umfang(), lies);
             if (ruf) ausgabe.sprechen(ruf, ansageSprache(n), 1.15);
@@ -312,7 +344,7 @@
         document.body.style.setProperty('--kopf', document.querySelector('header').offsetHeight + 'px');
         main.append(
           el('div', { className: 'tanz-figur' }, linksKnopf, figurText, rechtsKnopf),
-          el('div', { className: 'tanz-knoepfe' }, mikroKnopf, ansageKnopf, stoppKnopf, tippKnopf),
+          el('div', { className: 'tanz-knoepfe vier' }, mikroKnopf, ansageKnopf, stoppKnopf, tippKnopf),
           hinweis, mikroText, kasten, textFeld);
         if (tanzbilder) main.append(bildHinweis, bildFeld);
         beschrifte();
@@ -322,5 +354,5 @@
     };
   }
 
-  global.Tanzen = { umfang, setzeUmfang, ansicht, stopp, schalter, worte, sprache: gewaehlt, lies: liesIn };
+  global.Tanzen = { umfang, setzeUmfang, ansicht, bildfeld, stopp, schalter, worte, sprache: gewaehlt, lies: liesIn };
 })(this);

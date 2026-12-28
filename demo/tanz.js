@@ -7,7 +7,11 @@
   const RHYTHMUS = /\(([^)]*(?:reel|jig|polka|slide|hornpipe)[^)]*)\)/i;
 
   // „5. Side couples now dance 3. 40 bars“: die Side-Paare wiederholen ab Abschnitt 3.
-  const WIEDERHOLT = /\bside\b.*?\b(?:dance|repeat|lead)\s+(\d+)\b/i;
+  const WIEDERHOLT = /\bside\b.*?\b(?:dance|repeat|lead|teil)\s+(\d+)\b/i; // „teil“: deutsche Fassung
+  // Ohne Nummer („Side couples do the same. 40 bars“): Die Zeile beginnt mit den Sides und sagt „das Gleiche“.
+  const SEITEN = /^\s*(?:\d+\s*[.)]?\s*)?(?:(?:the|die|1st|2nd|1\.|2\.)\s+)*side/i;
+  const GLEICH = /\b(?:same|likewise|repeats?|gleiche[sn]?|dasselbe|ebenso|wiederhol(?:en|t))\b/i;
+  const TOPS = /\btops?\b/i;
   const ENDZAHL = /[\s.]*\d+\s*(?:bars?|takte?)[\s.)\]]*$/i;
 
   // Die Schritte ab Abschnitt „nummer“, die zusammen genau „takte“ Takte lang sind – sonst null.
@@ -17,6 +21,19 @@
     for (let i = von; von >= 0 && i < schritte.length && summe < takte; i++) {
       summe += schritte[i].takte;
       if (summe === takte) return schritte.slice(von, i + 1);
+    }
+    return null;
+  }
+
+  // Der letzte Block der Tops, der zusammen „takte“ Takte lang ist und aus mehreren Figuren besteht.
+  // Wechseln sich Tops und Sides ab, gibt es so einen Block nicht.
+  function topsBlock(schritte, takte) {
+    for (let i = schritte.length - 1; i >= 0; i--) {
+      const s = schritte[i];
+      if (i && schritte[i - 1].abschnitt === s.abschnitt) continue; // nur der Anfang eines Abschnitts
+      if (!TOPS.test(s.kopf ? s.kopf.t : s.t)) continue;
+      const block = wiederholung(schritte, s.abschnitt, takte);
+      if (block && block.length > 1) return block;
     }
     return null;
   }
@@ -48,8 +65,10 @@
         continue;
       }
       if (!a.l && /^\d+\./.test(a.t)) kopf = null; // neuer nummerierter Hauptpunkt
+      // Regel für alle Tänze: Verweisen die Sides auf den Teil der Tops, erscheinen dessen Figuren noch einmal.
       const w = WIEDERHOLT.exec(a.t);
-      const noch = w && wiederholung(schritte, Number(w[1]), takte);
+      const noch = (w && wiederholung(schritte, Number(w[1]), takte)) ||
+        (SEITEN.test(a.t) && GLEICH.test(a.t) ? topsBlock(schritte, takte) : null);
       if (noch) {
         // Die Teilfiguren erscheinen noch einmal einzeln, unter der Zeile der Side-Paare.
         const seiten = { t: a.t.replace(ENDZAHL, '.'), u: (a.u || '').replace(ENDZAHL, '.') };
@@ -133,6 +152,26 @@
   // Gilt das laufende Tempo als vom Tänzer bestätigt? Nur, solange es nahe am getippten liegt.
   const bestaetigt = (getippt, beat) => getippt > 0 && beat > 0 && Math.abs(beat / getippt - 1) <= 0.08;
 
-  const api = { bestaetigt, tempoAusTipps, ansage, blank, anfang, figur, schrittIn, hatSchritte, takteAm, quelle, quelleKurz };
+  // Kurze Rufe einer Figur mit Einsatztakt. liste: Überschriften (Text) und [Takte, Wer, Ruf, Gleichzeitig].
+  // Das Vorspiel steht nicht darin. null, wenn die Takte nicht zur Figur passen.
+  // Manche Tanzseiten führen das Vorspiel als eigenen Schritt („Introduction. 8 bars“).
+  const vorspielTakte = fig => fig.schritte[0] && /^(vorspiel|introduction)\b/i.test(fig.schritte[0].t) ? fig.schritte[0].takte : 0;
+  function rufliste(liste, fig) {
+    if (!liste || !liste.length) return null;
+    let ab = vorspielTakte(fig) + 1, kopf = '';
+    const fertig = [];
+    for (const zeile of liste) {
+      if (typeof zeile === 'string') { kopf = zeile; continue; }
+      const [takte, wer, ruf, dazu] = zeile;
+      // Bei „All“ wird nur der Ruf gesprochen.
+      const text = wer === 'All' ? ruf.charAt(0).toUpperCase() + ruf.slice(1) : wer + ', ' + ruf;
+      // Den Beginn des Body sagt die Stimme mit an.
+      fertig.push({ ab, takte, text, dazu: dazu || '', kopf, sag: kopf === 'Body: quarter chain' ? 'Body, ' + ruf : text });
+      ab += takte; kopf = '';
+    }
+    return ab === fig.gesamt + 1 ? fertig : null;
+  }
+
+  const api = { vorspielTakte, rufliste, bestaetigt, tempoAusTipps, ansage, blank, anfang, figur, schrittIn, hatSchritte, takteAm, quelle, quelleKurz };
   if (typeof module !== 'undefined') module.exports = api; else global.Tanz = api;
 })(this);

@@ -47,6 +47,8 @@
     });
     if (!figuren.length) throw new Error('Die Datei enthält keine Schritte.');
 
+    // Eine Quellenangabe, die auf „16 bars“ endet, darf nicht als Tanzschritt zählen.
+    const ohneTakte = q => q.replace(/(bars?|takte?)[\s.)\]]*$/i, '$1 …');
     const baue = deutsch => {
       const aus = [];
       for (const f of figuren) {
@@ -66,7 +68,7 @@
           aus.push('');
         }
       }
-      if (quellen.length) aus.push('# ' + (deutsch ? 'Quelle' : 'Source'), '', ...quellen.flatMap(q => [q, '']));
+      if (quellen.length) aus.push('# ' + (deutsch ? 'Quelle' : 'Source'), '', ...quellen.flatMap(q => [ohneTakte(q), '']));
       return aus.join('\n');
     };
     return { original: baue(false), deutsch: zweisprachig ? baue(true) : null };

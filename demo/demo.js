@@ -48,7 +48,7 @@ async function lade(name) {
     if (wahl.value !== name) return;
     const buch = p.buecher[0], figuren = buch.kapitel.filter(window.Tanz.hatSchritte);
     rahmen.replaceChildren();
-    window.Tanzen.ansicht(figuren, el, button, muted, 'en', buch.tanzbilder, { quelle: window.Tanz.quelle(buch.kapitel), ausgabe }).render(rahmen);
+    window.Tanzen.ansicht(figuren, el, button, muted, 'en', buch.tanzbilder, { name: buch.titel, quelle: window.Tanz.quelle(buch.kapitel), ausgabe }).render(rahmen);
     window.scrollTo(0, 0);
   } catch (e) {
     rahmen.replaceChildren(muted((sprache === 'de' ? 'Laden fehlgeschlagen: ' : 'Loading failed: ') + e.message));
@@ -59,7 +59,9 @@ wahl.onchange = () => lade(wahl.value);
 // Umfang der Ansage wie in den Einstellungen der App; gilt ab dem nächsten angesagten Schritt.
 const umfangWahl = document.querySelector('#umfangwahl select');
 document.querySelector('#umfangwahl span').textContent = sprache === 'de' ? 'Ansage ' : 'Calls ';
-umfangWahl.append(...[['kopf', 'Nur Überschriften', 'Headings only'], ['teil', 'Überschriften und Teilüberschriften', 'Headings and sub-headings'],
+// Einmalig auf die neuen Rufe stellen, auch wenn früher etwas anderes gewählt war.
+try { if (!localStorage.getItem('demo.rufe')) { window.Tanzen.setzeUmfang('rufe'); localStorage.setItem('demo.rufe', '1'); } } catch (e) { /* nur Komfort */ }
+umfangWahl.append(...[['rufe', 'Kurze Rufe', 'Short calls'], ['kopf', 'Nur Überschriften', 'Headings only'], ['teil', 'Überschriften und Teilüberschriften', 'Headings and sub-headings'],
   ['alles', 'Alles vorlesen', 'Everything']].map(([wert, de, en]) => el('option', { value: wert }, sprache === 'de' ? de : en)));
 umfangWahl.value = window.Tanzen.umfang();
 umfangWahl.onchange = () => { ausgabe.probeEnde(); window.Tanzen.setzeUmfang(umfangWahl.value); };
