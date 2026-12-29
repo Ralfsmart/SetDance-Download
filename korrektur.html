@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set Dance – correct the calls</title>
+<style>
+:root{--bg:#f4efe4;--card:#fffaf0;--text:#262b38;--muted:#5d6477;--head:#4b5266;--accent:#2a6fc9;--accent2:#1f5aa8;--line:#d9d0bc}
+@media (prefers-color-scheme:dark){:root{--bg:#262a36;--card:#323848;--text:#ece6d6;--muted:#aeb4c4;--head:#1f232d;--accent:#6fb0f5;--accent2:#4a97ee;--line:#4b5266}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;background:var(--bg);color:var(--text)}
+header{background:var(--head);color:#fff;text-align:center;padding:28px 16px 24px}header a{color:#fff}
+header img{width:112px;height:112px;border-radius:24px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+header h1{margin:14px 0 4px;font-size:2.2rem}header p{margin:0;font-size:1.15rem;color:#e8dcc4}
+main{max-width:1040px;margin:0 auto;padding:24px 16px}main.schmal{max-width:720px}
+.hinweis{border-left:4px solid var(--accent);padding:6px 12px}
+a{color:var(--accent)}h2{font-size:1.3rem;margin:0 0 .5rem;color:var(--accent)}p{margin:.4rem 0}li{margin:.3rem 0}small{color:var(--muted)}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start}
+.bilder{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bilder img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.2)}
+section.box{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+a.btn{display:inline-block;background:#2a6fc9;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600;margin:4px 0}
+a.btn:hover,a.btn:focus{background:#1f5aa8}
+ul.pk{list-style:none;padding:0;margin:0}ul.pk li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+footer{text-align:center;color:var(--muted);padding:20px 16px 32px;font-size:.95rem}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+html[lang=en] [data-l=de],html[lang=de] [data-l=en]{display:none!important}
+.sprachwahl{display:flex;justify-content:flex-end;gap:6px;max-width:1040px;margin:0 auto 4px}
+.sprachwahl button{font:inherit;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 14px;cursor:pointer}
+.sprachwahl button[aria-pressed=true]{background:#fff;color:#262b38}
+.demo{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:start}
+.demo iframe{width:100%;height:860px;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+details.gruppe{margin:.7rem 0;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+details.gruppe>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:600;color:var(--accent);border-radius:10px}
+details.gruppe>summary::-webkit-details-marker{display:none}
+details.gruppe>summary::before{content:"▸";display:inline-block;font-size:1.1rem;transition:transform .15s}
+details.gruppe[open]>summary::before{transform:rotate(90deg)}
+details.gruppe>summary small{margin-left:auto;font-weight:400}
+details.gruppe h4{margin:.8rem 14px .1rem;font-size:.85rem;letter-spacing:.04em;color:var(--muted)}
+details.gruppe ul.pk{margin:0 14px 10px}
+details.anleitung{margin:.6rem 0}details.anleitung>summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.startbild{margin:.6rem 0;max-width:280px}.startbild img{width:100%;height:auto;border:1px solid var(--line);border-radius:14px}.startbild figcaption{font-size:.9rem;color:var(--muted)}
+</style>
+<style>
+select,textarea,input{font:inherit;width:100%;box-sizing:border-box}
+textarea{min-height:9em}
+table{border-collapse:collapse;width:100%;margin:.3rem 0 1.2rem}
+td{border:1px solid var(--line);padding:3px 8px}
+tr.x td{background:rgba(255,200,0,.22)}
+td button{font:inherit;cursor:pointer}
+#senden{font:inherit;font-weight:600;padding:8px 18px;cursor:pointer}
+#eingabe{position:sticky;bottom:0;background:var(--card);border-top:2px solid var(--accent);padding:10px 0}
+</style></head><body>
+<header>
+<div class="sprachwahl" role="group" aria-label="Language"><button type="button" data-set="en">EN</button><button type="button" data-set="de">DE</button></div>
+<h1><span data-l="en">Correct the calls</span><span data-l="de">Rufe korrigieren</span></h1></header>
+<main>
+<p><a href="./">← <span data-l="en">Download page</span><span data-l="de">Download-Seite</span></a></p>
+<section class="box">
+<div data-l="en">
+<h2>Why your feedback matters</h2>
+<p>The short calls remind you what to dance next. They were drafted by AI from the written descriptions and checked by
+computer for form, bar totals and obvious contradictions. <b>Nobody has danced them all.</b> The descriptions often give only
+one total for several movements, so the split into single calls is a guess. Because the app speaks each call by counting bars,
+a wrong guess means a call that comes too early or too late.</p>
+<p>You know the dances you dance. If a call is wrong, badly timed or names the wrong dancers, tell us: one line is enough,
+and every correction helps everyone who learns that dance. Highlighted rows are the ones we are not sure about.</p>
+<p>How: choose a dance, tap “✎” next to a call, write what it should be, then send. No account needed; the form is run by Google, whose privacy policy applies there. Please do not enter personal data other than, if you like, your name in the form.</p>
+</div>
+<div data-l="de">
+<h2>Warum deine Rückmeldung wichtig ist</h2>
+<p>Die kurzen Rufe erinnern daran, was als Nächstes getanzt wird. Sie wurden von einer KI aus den Beschreibungen entworfen und
+per Computer auf Form, Taktsummen und offensichtliche Widersprüche geprüft. <b>Niemand hat sie alle getanzt.</b> Die
+Beschreibungen nennen oft nur eine Gesamtzahl für mehrere Bewegungen, die Aufteilung auf die einzelnen Rufe ist dann
+geschätzt. Weil die App jeden Ruf nach gezählten Takten ansagt, kommt er bei falscher Schätzung zu früh oder zu spät.</p>
+<p>Du kennst die Tänze, die du tanzt. Ist ein Ruf falsch, kommt er zur falschen Zeit oder nennt er die falschen Tänzer, sag
+uns Bescheid: Eine Zeile genügt, und jede Korrektur hilft allen, die diesen Tanz lernen. Gelb sind die Zeilen, bei denen wir
+nicht sicher sind.</p>
+<p>So geht es: Tanz wählen, neben einem Ruf auf „✎“ tippen, dazuschreiben, wie es richtig ist, und absenden. Kein Konto nötig; das Formular läuft bei Google, dort gilt deren Datenschutzerklärung. Bitte außer, wenn du magst, deinem Namen im Formular keine persönlichen Daten eintragen.</p>
+</div>
+</section>
+<p><select id="tanz" aria-label="Dance"></select></p>
+<div id="inhalt"></div>
+<div id="eingabe">
+<textarea id="text" aria-label="Corrections" placeholder="Figure 1, bars 9-16, “swing”: …"></textarea>
+<p><button type="button" id="senden"><span data-l="en">Send corrections</span><span data-l="de">Korrekturen senden</span></button>
+<small id="meldung"></small></p>
+</div>
+</main>
+<script src="sprache.js?v=23"></script>
+<script src="korrektur-daten.js?v=1"></script>
+<script src="korrektur.js?v=1"></script>
+</body></html>
