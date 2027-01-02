@@ -59,9 +59,9 @@ wahl.onchange = () => lade(wahl.value);
 // Umfang der Ansage wie in den Einstellungen der App; gilt ab dem nächsten angesagten Schritt.
 const umfangWahl = document.querySelector('#umfangwahl select');
 document.querySelector('#umfangwahl span').textContent = sprache === 'de' ? 'Ansage ' : 'Calls ';
-// Einmalig auf die neuen Rufe stellen, auch wenn früher etwas anderes gewählt war.
+// Einmalig auf die neuen Anweisungen stellen, auch wenn früher etwas anderes gewählt war.
 try { if (!localStorage.getItem('demo.rufe')) { window.Tanzen.setzeUmfang('rufe'); localStorage.setItem('demo.rufe', '1'); } } catch (e) { /* nur Komfort */ }
-umfangWahl.append(...[['rufe', 'Kurze Rufe', 'Short calls'], ['kopf', 'Nur Überschriften', 'Headings only'], ['teil', 'Überschriften und Teilüberschriften', 'Headings and sub-headings'],
+umfangWahl.append(...[['rufe', 'Kurze Anweisungen', 'Short calls'], ['kopf', 'Nur Überschriften', 'Headings only'], ['teil', 'Überschriften und Teilüberschriften', 'Headings and sub-headings'],
   ['alles', 'Alles vorlesen', 'Everything']].map(([wert, de, en]) => el('option', { value: wert }, sprache === 'de' ? de : en)));
 umfangWahl.value = window.Tanzen.umfang();
 umfangWahl.onchange = () => { ausgabe.probeEnde(); window.Tanzen.setzeUmfang(umfangWahl.value); };
